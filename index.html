@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="fa" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آکادمی ماهک | Mahak Academy</title>
+<meta name="description" content="آکادمی تخصصی حسابداری ماهک — از صفر تا حرفه‌ای">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2305080f'/><text x='50' y='70' font-size='54' text-anchor='middle' fill='%23d4a24e' font-family='serif' font-weight='bold'>M</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --bg:#05080f; --bg2:#090e1a; --card:#0c1322; --card2:#101a2e; --navbg:rgba(6,10,18,.72);
+  --text:#eef2fa; --muted:#8e9ab3; --border:rgba(255,255,255,.08); --border2:rgba(255,255,255,.17);
+  --accent:#d4a24e; --accent2:#f2cf8d; --glow:rgba(212,162,78,.4); --soft:rgba(212,162,78,.12);
+  --grad:linear-gradient(135deg,var(--accent),var(--accent2));
+  --sh:0 24px 60px rgba(0,0,0,.5); --r:20px;
+}
+html[data-theme="light"]{
+  --bg:#f5f6fa; --bg2:#eaedf4; --card:#ffffff; --card2:#f7f9fd; --navbg:rgba(255,255,255,.8);
+  --text:#1a2135; --muted:#5d6983; --border:rgba(20,30,60,.09); --border2:rgba(20,30,60,.19);
+  --sh:0 20px 50px rgba(30,45,90,.12);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s}
+html.en body{font-family:'Inter',sans-serif}
+html.en h1,html.en h2,html.en h3,html.en .brand,html.en .price{font-family:'Playfair Display',serif}
+/* ambient light + cinema grain */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(760px 460px at 88% -10%,var(--soft),transparent 62%),radial-gradient(640px 430px at -8% 42%,var(--soft),transparent 58%),radial-gradient(560px 400px at 55% 112%,var(--soft),transparent 58%)}
+body::after{content:'';position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E")}
+::selection{background:var(--accent);color:#14100a}
+::-webkit-scrollbar{width:9px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:linear-gradient(var(--accent),var(--accent2));border-radius:9px}
+img{max-width:100%}a{color:inherit;text-decoration:none}button{font-family:inherit}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.section{padding:104px 0;position:relative;z-index:2}
+/* luxury divider */
+.lux-div{display:flex;align-items:center;gap:16px;justify-content:center;max-width:1200px;margin:0 auto;padding:0 24px;position:relative;z-index:2}
+.lux-div::before,.lux-div::after{content:'';height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
+.lux-div span{color:var(--accent);font-size:.72rem;letter-spacing:.4em;animation:pulse 2.6s infinite}
+/* ============ CURSOR ============ */
+.cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:999;transform:translate(-50%,-50%);opacity:.65;transition:width .25s,height .25s,opacity .25s}
+.cursor.mini{width:13px;height:13px;opacity:1}
+@media (hover:none){.cursor{display:none}}
+/* ============ PRELOADER ============ */
+#pre{position:fixed;inset:0;z-index:2000;background:var(--bg);display:grid;place-items:center;transition:opacity .8s,visibility .8s}
+#pre.done{opacity:0;visibility:hidden}
+.pre-box{text-align:center}
+.pre-ring{width:84px;height:84px;margin:0 auto 22px;border-radius:50%;border:1px solid var(--border2);display:grid;place-items:center;position:relative;animation:spinSlow 8s linear infinite}
+.pre-ring::before{content:'';position:absolute;inset:8px;border-radius:50%;border:1px dashed var(--glow);animation:spinSlow 5s linear infinite reverse}
+.pre-ring b{font-family:'Playfair Display';font-size:2rem;color:var(--accent);animation:prePulse 1.6s ease infinite}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes prePulse{0%,100%{opacity:1}50%{opacity:.5}}
+.pre-logo{font-size:1.7rem;font-weight:900;letter-spacing:.28em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pre-logo small{display:block;font-size:.62rem;color:var(--muted);letter-spacing:.5em;margin-top:8px;-webkit-text-fill-color:var(--muted)}
+.pre-bar{width:230px;height:1px;background:var(--border);margin:30px auto 10px;overflow:hidden}
+.pre-bar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s;box-shadow:0 0 8px var(--glow)}
+#prePct{color:var(--muted);font-size:.7rem;letter-spacing:.3em}
+/* ============ SCROLL PROGRESS / BACKTOP ============ */
+#sprog{position:fixed;top:0;inset-inline-start:0;height:2px;width:0;background:var(--grad);z-index:1500;box-shadow:0 0 10px var(--glow)}
+#btop{position:fixed;bottom:28px;inset-inline-end:28px;width:47px;height:47px;border-radius:14px;background:var(--grad);color:#14100a;border:none;font-size:1.1rem;cursor:pointer;z-index:900;opacity:0;visibility:hidden;transform:translateY(14px);transition:.35s;box-shadow:0 10px 26px var(--glow)}
+#btop.show{opacity:1;visibility:visible;transform:none}
+/* ============ NAVBAR ============ */
+.nav{position:fixed;top:0;inset-inline:0;z-index:1000;background:var(--navbg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:.35s}
+.nav.scrolled{box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.nav-in{max-width:1280px;margin:0 auto;padding:0 24px;height:76px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;font-size:1.22rem}
+.brand .logo{width:44px;height:44px;border-radius:14px;background:var(--grad);display:grid;place-items:center;font-family:'Playfair Display';font-weight:800;font-size:1.4rem;color:#14100a;box-shadow:0 8px 20px var(--glow);position:relative;animation:logoFloat 6s ease-in-out infinite}
+.brand .logo::after{content:'';position:absolute;inset:-5px;border-radius:18px;border:1px solid var(--glow);opacity:.55;animation:logoRing 4s ease-in-out infinite}
+@keyframes logoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes logoRing{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:.15;transform:scale(1.06)}}
+.brand small{display:block;font-size:.58rem;color:var(--muted);font-weight:600;letter-spacing:.34em;margin-top:2px}
+.nav-ls{display:flex;gap:2px;margin-inline-start:16px;flex:1}
+.nav-ls a{padding:10px 14px;border-radius:11px;font-size:.88rem;font-weight:600;color:var(--muted);position:relative;transition:.25s;letter-spacing:.02em}
+.nav-ls a:hover{color:var(--text)}
+.nav-ls a.active{color:var(--accent)}
+.nav-ls a.active::after{content:'';position:absolute;bottom:4px;inset-inline:16px;height:1px;background:var(--grad);box-shadow:0 0 8px var(--glow)}
+.nav-act{display:flex;align-items:center;gap:9px;margin-inline-start:auto}
+.icb{width:40px;height:40px;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:1.02rem;transition:.3s}
+.icb:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 18px var(--soft)}
+.pal{position:absolute;top:52px;inset-inline-end:0;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px;display:none;grid-template-columns:repeat(3,1fr);gap:9px;box-shadow:var(--sh);z-index:50}
+.pal.open{display:grid;animation:popIn .3s}
+.pal button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.25s}
+.pal button:hover,.pal button.on{transform:scale(1.18);border-color:var(--text)}
+.burger{display:none}
+/* ============ BUTTONS ============ */
+.btn{position:relative;display:inline-flex;align-items:center;gap:9px;padding:14px 30px;border-radius:15px;font-weight:800;font-size:.94rem;cursor:pointer;border:1px solid transparent;transition:.35s;overflow:hidden;letter-spacing:.02em}
+.btn-p{background:var(--grad);color:#14100a;box-shadow:0 12px 30px var(--glow)}
+.btn-p::after{content:'';position:absolute;top:0;inset-inline-start:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);transition:.6s}
+.btn-p:hover::after{inset-inline-start:125%}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 18px 40px var(--glow)}
+.btn-g{position:relative;background:transparent;border:1px solid var(--border2);color:var(--text);isolation:isolate}
+.btn-g::before{content:'';position:absolute;inset:0;background:var(--grad);z-index:-1;transform:translateX(-102%);transition:.45s cubic-bezier(.2,.7,.2,1)}
+html[dir="rtl"] .btn-g::before{transform:translateX(102%)}
+.btn-g:hover{color:#14100a;border-color:transparent}
+.btn-g:hover::before{transform:none}
+.btn-g:hover{transform:translateY(-3px)}
+.chip{padding:9px 22px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:.85rem;font-weight:700;cursor:pointer;transition:.3s}
+.chip:hover{color:var(--text);border-color:var(--border2)}
+.chip.on{background:var(--grad);color:#14100a;border-color:transparent;box-shadow:0 8px 20px var(--glow)}
+/* ============ HERO ============ */
+.hero{min-height:100vh;display:flex;align-items:center;padding:140px 0 90px;position:relative;z-index:2;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(95px);opacity:.55;pointer-events:none;animation:orbFloat 10s ease-in-out infinite}
+.orb1{width:460px;height:460px;background:var(--soft);top:-100px;inset-inline-end:-100px}
+.orb2{width:380px;height:380px;background:var(--soft);bottom:-80px;inset-inline-start:-90px;animation-delay:-4.5s}
+@keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(30px) scale(1.08)}}
+.vtxt{position:absolute;inset-inline-end:20px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.55em;font-size:.62rem;color:var(--muted);opacity:.55;font-weight:600;z-index:3}
+.scroll-ind{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);width:26px;height:44px;border:1.5px solid var(--border2);border-radius:20px;display:flex;justify-content:center;padding-top:8px;z-index:3}
+.scroll-ind span{width:3px;height:10px;border-radius:3px;background:var(--accent);box-shadow:0 0 8px var(--glow);animation:scrollDot 1.9s infinite}
+@keyframes scrollDot{0%{transform:translateY(0);opacity:1}70%{transform:translateY(15px);opacity:0}100%{opacity:0}}
+.hero-g{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.h-badge{display:inline-flex;align-items:center;gap:10px;padding:9px 20px;border-radius:99px;background:var(--soft);border:1px solid var(--glow);color:var(--accent);font-size:.8rem;font-weight:800;letter-spacing:.06em;animation:fadeUp .8s .1s both}
+.h-badge i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--glow)}50%{box-shadow:0 0 0 7px transparent}}
+.hero h1{font-size:clamp(2.2rem,4.8vw,3.7rem);font-weight:900;line-height:1.3;margin:24px 0 16px;animation:fadeUp .8s .22s both}
+.grad{background:linear-gradient(120deg,var(--accent) 15%,var(--accent2) 42%,var(--accent) 70%);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 6s linear infinite}
+@keyframes shimmer{to{background-position:220% center}}
+.typed-line{font-size:clamp(1rem,2vw,1.28rem);color:var(--muted);font-weight:600;min-height:2.2em;animation:fadeUp .8s .34s both}
+.typed-line b{color:var(--accent);font-weight:800}
+.typed-line b::after{content:'|';margin-inline-start:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.sub{color:var(--muted);line-height:2.1;margin:16px 0 34px;max-width:540px;font-size:.96rem;animation:fadeUp .8s .44s both}
+.hero-cta{display:flex;gap:15px;flex-wrap:wrap;animation:fadeUp .8s .54s both}
+.h-stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:52px;border-top:1px solid var(--border);animation:fadeUp .8s .66s both}
+.h-stat{padding:24px 6px 4px;text-align:center;position:relative}
+.h-stat+.h-stat::before{content:'';position:absolute;inset-inline-start:0;top:26px;bottom:14px;width:1px;background:var(--border)}
+.h-stat b{font-size:1.7rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;font-weight:900}
+.h-stat span{font-size:.72rem;color:var(--muted);font-weight:600;letter-spacing:.04em}
+/* hero visual */
+.hv{position:relative;animation:fadeUp 1s .4s both}
+.hv-card{background:var(--navbg);backdrop-filter:blur(18px);border:1px solid var(--border2);border-radius:26px;padding:28px;box-shadow:var(--sh);animation:hvFloat 7s ease-in-out infinite;position:relative}
+.hv-card::before{content:'';position:absolute;top:-1px;inset-inline:40px;height:1px;background:var(--grad);opacity:.7}
+@keyframes hvFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+.hv-head{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.hv-av{width:50px;height:50px;border-radius:15px;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#14100a;font-size:1.15rem}
+.hv-head b{display:block}.hv-head span{font-size:.74rem;color:var(--muted)}
+.hv-ring{margin-inline-start:auto;position:relative;width:58px;height:58px}
+.hv-ring svg{transform:rotate(-90deg)}
+.hv-ring circle{fill:none;stroke-width:4}
+.hv-ring .bgc{stroke:var(--border)}
+.hv-ring .fgc{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:151;stroke-dashoffset:151;animation:ringIn 1.8s 1s forwards}
+@keyframes ringIn{to{stroke-dashoffset:21}}
+.hv-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:.72rem;color:var(--accent)}
+.bars{display:flex;align-items:flex-end;gap:9px;height:122px;padding:15px;background:var(--bg2);border:1px solid var(--border);border-radius:15px}
+.bar{flex:1;border-radius:6px 6px 0 0;background:var(--grad);transform-origin:bottom;animation:grow 1s both;opacity:.92}
+@keyframes grow{from{transform:scaleY(0)}}
+.lessons{margin-top:16px;display:grid;gap:9px}
+.lsn{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--muted);background:var(--bg2);border:1px solid var(--border);padding:11px 15px;border-radius:12px;animation:fadeUp .6s both}
+.lsn .ok{width:20px;height:20px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-size:.6rem;color:#14100a;flex:none}
+.fcard{position:absolute;background:var(--navbg);backdrop-filter:blur(16px);border:1px solid var(--border2);border-radius:16px;padding:13px 19px;font-size:.82rem;font-weight:700;display:flex;align-items:center;gap:9px;box-shadow:var(--sh);animation:fFloat 5.5s ease-in-out infinite;z-index:3}
+.fcard em{font-style:normal;font-size:1.15rem}
+.f1{top:-26px;inset-inline-start:-28px}.f2{bottom:36px;inset-inline-end:-26px;animation-delay:-2.5s}.f3{bottom:-28px;inset-inline-start:42px;animation-delay:-4s}
+@keyframes fFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-13px)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+/* ============ MARQUEE ============ */
+.mq{border-block:1px solid var(--border);background:var(--card);padding:18px 0;overflow:hidden;position:relative;z-index:2}
+.mq-t{display:flex;gap:2.6rem;width:max-content;animation:mq 28s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq-t span{display:flex;align-items:center;gap:2.6rem;color:var(--muted);font-weight:600;font-size:.92rem;white-space:nowrap;letter-spacing:.03em}
+.mq-t i{color:var(--accent);font-style:normal}
+@keyframes mq{to{transform:translateX(calc(-50% * var(--dir,1)))}}
+/* ============ SECTION HEAD ============ */
+.sec-head{text-align:center;max-width:680px;margin:0 auto 58px}
+.kicker{display:inline-flex;align-items:center;gap:12px;padding:8px 20px;border-radius:99px;color:var(--accent);font-size:.76rem;font-weight:800;letter-spacing:.22em}
+.kicker::before,.kicker::after{content:'';width:30px;height:1px;background:linear-gradient(90deg,transparent,var(--accent))}
+.kicker::after{background:linear-gradient(90deg,var(--accent),transparent)}
+.sec-head h2{font-size:clamp(1.8rem,3.6vw,2.6rem);font-weight:900;margin:18px 0 14px;line-height:1.45}
+.sec-head p{color:var(--muted);line-height:2.1;font-size:.94rem}
+/* ============ ABOUT ============ */
+.about-g{display:grid;grid-template-columns:1fr 1.1fr;gap:64px;align-items:center}
+.ab-visual{position:relative;display:grid;place-items:center}
+.ab-ring{width:min(370px,82%);aspect-ratio:1;border-radius:50%;border:1px dashed var(--glow);display:grid;place-items:center;position:relative;animation:spinSlow 30s linear infinite}
+.ab-ring::before{content:'';position:absolute;inset:28px;border-radius:50%;border:1px solid var(--border);animation:spinSlow 20s linear infinite reverse}
+.ab-core{width:62%;aspect-ratio:1;border-radius:50%;background:var(--grad);display:grid;place-items:center;box-shadow:0 0 70px var(--glow);animation:hvFloat 6s ease-in-out infinite;position:relative}
+.ab-core b{font-family:'Playfair Display';font-size:3.8rem;color:#14100a}
+.ab-badge{position:absolute;background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px 18px;font-size:.8rem;font-weight:800;box-shadow:var(--sh);display:flex;gap:9px;align-items:center;animation:fFloat 5s ease-in-out infinite}
+.ab-badge.b1{top:5%;inset-inline-end:0}.ab-badge.b2{bottom:7%;inset-inline-start:0;animation-delay:-2.5s}
+.ab-text h3{font-size:1.55rem;font-weight:900;margin-bottom:16px}
+.ab-text p{color:var(--muted);line-height:2.2;margin-bottom:12px;font-size:.94rem}
+.ab-feats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:26px 0}
+.ab-feat{display:flex;gap:10px;align-items:center;font-size:.86rem;font-weight:700;background:var(--card);border:1px solid var(--border);padding:14px 16px;border-radius:13px;transition:.3s}
+.ab-feat:hover{border-color:var(--glow);transform:translateY(-3px)}
+.ab-feat i{font-style:normal;color:var(--accent);font-size:1rem}
+.skill{margin-bottom:17px}
+.skill .lbl{display:flex;justify-content:space-between;font-size:.82rem;font-weight:700;margin-bottom:8px}
+.skill .lbl b{color:var(--accent)}
+.skill .tr{height:6px;border-radius:99px;background:var(--bg2);border:1px solid var(--border);overflow:hidden}
+.skill .tr i{display:block;height:100%;width:0;background:var(--grad);border-radius:99px;transition:width 1.5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 10px var(--glow)}
+.rv.in .skill .tr i{width:var(--w)}
+/* ============ COURSES ============ */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:40px}
+.c-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px}
+.c-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px;position:relative;transition:.4s;overflow:hidden}
+.c-card::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;width:2px;background:var(--grad);opacity:0;transition:.4s}
+.c-card::after{content:'';position:absolute;top:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent);opacity:0;transition:.4s}
+.c-card:hover{transform:translateY(-8px);border-color:var(--glow);box-shadow:0 26px 50px var(--soft)}
+.c-card:hover::before{opacity:1}.c-card:hover::after{opacity:1}
+.c-top{display:flex;align-items:flex-start;gap:15px;margin-bottom:15px}
+.c-ic{width:56px;height:56px;border-radius:16px;background:var(--soft);border:1px solid var(--glow);display:grid;place-items:center;font-size:1.65rem;flex:none}
+.c-tag{position:absolute;top:20px;inset-inline-end:20px;padding:5px 14px;border-radius:99px;background:var(--grad);color:#14100a;font-size:.66rem;font-weight:900;letter-spacing:.04em}
+.c-card h3{font-size:1.05rem;font-weight:800;margin-bottom:9px;line-height:1.6}
+.c-card p{color:var(--muted);font-size:.85rem;line-height:1.95;min-height:64px}
+.c-meta{display:flex;gap:14px;flex-wrap:wrap;margin:15px 0;padding-block:14px;border-block:1px dashed var(--border);font-size:.76rem;color:var(--muted);font-weight:600}
+.c-meta span{display:flex;gap:5px;align-items:center}
+.c-meta i{color:var(--accent);font-style:normal}
+.c-foot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.c-price{font-weight:900;color:var(--accent);font-size:1.05rem}
+.c-price small{color:var(--muted);font-weight:600;font-size:.68rem}
+.c-act{display:flex;gap:8px}
+.c-act .btn{padding:10px 17px;font-size:.8rem;border-radius:11px}
+.stars{color:#f5b942;font-size:.78rem;letter-spacing:1px}
+/* ============ VIDEOS ============ */
+.v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.v-card{background:var(--card);border:1px solid var(--border);border-radius:19px;overflow:hidden;cursor:pointer;transition:.4s;animation:fadeUp .6s both}
+.v-card:hover{transform:translateY(-7px);border-color:var(--glow);box-shadow:0 22px 44px var(--soft)}
+.v-thumb{aspect-ratio:16/9;background:linear-gradient(135deg,var(--card2),var(--bg2));position:relative;display:grid;place-items:center;overflow:hidden}
+.v-thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.v-card:hover .v-thumb img{transform:scale(1.06)}
+.v-thumb .play{position:absolute;width:56px;height:56px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#14100a;font-size:1.15rem;box-shadow:0 10px 26px var(--glow);transition:.35s;padding-inline-start:4px}
+.v-card:hover .play{transform:scale(1.15)}
+.v-body{padding:17px 19px}
+.v-body h4{font-size:.95rem;font-weight:800;margin-bottom:6px}
+.v-body p{font-size:.78rem;color:var(--muted);line-height:1.85;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-body .v-meta{font-size:.68rem;color:var(--accent);font-weight:700;margin-top:10px;display:flex;justify-content:space-between}
+.empty{padding:60px 20px;text-align:center;color:var(--muted);border:1.5px dashed var(--border2);border-radius:20px;font-size:.94rem;line-height:2.2}
+.empty i{font-style:normal;font-size:2.4rem;display:block;margin-bottom:10px}
+/* ============ INSTRUCTORS ============ */
+.i-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.i-card{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:34px 20px;text-align:center;transition:.4s;position:relative;overflow:hidden}
+.i-card::after{content:'';position:absolute;top:-55px;inset-inline-start:50%;transform:translateX(-50%);width:160px;height:160px;border-radius:50%;background:var(--soft);filter:blur(40px);opacity:0;transition:.45s}
+.i-card:hover{transform:translateY(-8px);border-color:var(--glow);box-shadow:0 22px 46px var(--soft)}
+.i-card:hover::after{opacity:1}
+.i-av{width:90px;height:90px;border-radius:50%;margin:0 auto 17px;display:grid;place-items:center;font-size:1.6rem;font-weight:900;color:#14100a;background:var(--grad);box-shadow:0 14px 30px var(--glow);position:relative;z-index:1}
+.i-card h4{font-weight:900;margin-bottom:6px;position:relative;z-index:1;font-size:1.05rem}
+.i-card .role{color:var(--accent);font-size:.78rem;font-weight:700;margin-bottom:12px;position:relative;z-index:1}
+.i-card p{font-size:.8rem;color:var(--muted);line-height:1.95;position:relative;z-index:1}
+.i-soc{display:flex;justify-content:center;gap:8px;margin-top:16px;position:relative;z-index:1}
+.i-soc a{width:32px;height:32px;border-radius:10px;border:1px solid var(--border);display:grid;place-items:center;font-size:.82rem;transition:.3s}
+.i-soc a:hover{background:var(--grad);color:#14100a;border-color:transparent}
+/* ============ TESTIMONIALS ============ */
+.tst-wrap{max-width:840px;margin:0 auto;position:relative}
+.tst-vp{overflow:hidden;border-radius:26px}
+.tst-track{display:flex;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
+.tst{flex:0 0 100%;background:var(--card);border:1px solid var(--border);border-radius:26px;padding:48px 44px;text-align:center;position:relative}
+.tst::before{content:'”';position:absolute;top:14px;inset-inline-start:30px;font-family:'Playfair Display';font-size:5.5rem;color:var(--accent);opacity:.16;line-height:1}
+.tst p{color:var(--muted);line-height:2.2;margin:14px 0 24px;font-size:.96rem;max-width:600px;margin-inline:auto}
+.tst .who{display:flex;align-items:center;gap:14px;justify-content:center}
+.tst .who .av{width:52px;height:52px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:900;color:#14100a}
+.tst .who b{display:block;font-size:.94rem}.tst .who span{font-size:.74rem;color:var(--muted)}
+.tst-nav{display:flex;justify-content:center;gap:12px;margin-top:26px;align-items:center}
+.tst-dot{width:8px;height:8px;border-radius:99px;background:var(--border2);border:none;cursor:pointer;transition:.3s;padding:0}
+.tst-dot.on{width:28px;background:var(--grad)}
+/* ============ PRICING ============ */
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px;align-items:stretch}
+.p-card{background:var(--card);border:1px solid var(--border);border-radius:24px;padding:38px 30px;transition:.4s;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.p-card::before{content:'';position:absolute;top:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent);opacity:0;transition:.4s}
+.p-card:hover{transform:translateY(-8px);border-color:var(--glow);box-shadow:0 24px 50px var(--soft)}
+.p-card:hover::before{opacity:1}
+.p-card.pop{border-color:var(--accent);background:linear-gradient(180deg,var(--soft),var(--card) 42%);transform:scale(1.045);box-shadow:0 20px 50px var(--soft)}
+.p-card.pop:hover{transform:scale(1.045) translateY(-8px)}
+.p-pop{position:absolute;top:-1px;inset-inline-start:50%;transform:translateX(-50%);padding:8px 22px;border-radius:0 0 14px 14px;background:var(--grad);color:#14100a;font-size:.72rem;font-weight:900;white-space:nowrap;letter-spacing:.05em}
+.p-card h3{font-size:1.15rem;font-weight:900}
+.p-card .pd{color:var(--muted);font-size:.8rem;margin:8px 0 20px}
+.price{font-size:2.1rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.price small{font-size:.75rem;color:var(--muted);-webkit-text-fill-color:var(--muted);font-weight:600}
+.p-feats{list-style:none;margin:24px 0;flex:1;display:grid;gap:12px}
+.p-feats li{font-size:.85rem;color:var(--muted);display:flex;gap:10px;align-items:center;line-height:1.7}
+.p-feats li i{font-style:normal;color:var(--accent);flex:none}
+.p-feats li.off{opacity:.42;text-decoration:line-through}
+.p-card .btn{width:100%;justify-content:center}
+/* ============ FAQ ============ */
+.faq-list{max-width:790px;margin:0 auto;display:grid;gap:13px}
+.faq{background:var(--card);border:1px solid var(--border);border-radius:17px;overflow:hidden;transition:.3s}
+.faq.open{border-color:var(--glow)}
+.faq-q{width:100%;background:none;border:none;color:var(--text);padding:20px 23px;display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:.95rem;font-weight:800;cursor:pointer;text-align:start}
+.faq-q .pm{width:30px;height:30px;border-radius:10px;background:var(--soft);color:var(--accent);display:grid;place-items:center;flex:none;transition:.35s;font-weight:900}
+.faq.open .pm{transform:rotate(45deg);background:var(--grad);color:#14100a}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.faq-a p{padding:0 23px 21px;color:var(--muted);line-height:2.1;font-size:.88rem}
+/* ============ CTA ============ */
+.cta-band{background:linear-gradient(135deg,var(--soft),transparent 60%),var(--card);border:1px solid var(--glow);border-radius:30px;padding:66px 40px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;width:320px;height:320px;border-radius:50%;background:var(--soft);filter:blur(75px);top:-130px;inset-inline-end:-70px;animation:orbFloat 8s ease-in-out infinite}
+.cta-band h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin-bottom:14px;position:relative}
+.cta-band p{color:var(--muted);margin-bottom:28px;line-height:2.1;position:relative}
+/* ============ CONTACT ============ */
+.ct-g{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px}
+.ct-info{display:grid;gap:15px;align-content:start}
+.ct-item{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:20px;display:flex;gap:16px;align-items:center;transition:.35s}
+.ct-item:hover{border-color:var(--glow);transform:translateY(-3px)}
+.ct-item .ic{width:47px;height:47px;border-radius:14px;background:var(--soft);border:1px solid var(--glow);color:var(--accent);display:grid;place-items:center;font-size:1.12rem;flex:none}
+.ct-item b{font-size:.86rem;display:block;margin-bottom:3px}
+.ct-item span{font-size:.8rem;color:var(--muted);direction:ltr;unicode-bidi:embed}
+html[dir="rtl"] .ct-item span{direction:rtl}
+form.cform{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:30px;display:grid;gap:16px;position:relative}
+form.cform::before{content:'';position:absolute;top:0;inset-inline:36px;height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent)}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.in{width:100%;padding:13px 17px;border-radius:13px;background:var(--bg2);border:1px solid var(--border);color:var(--text);font-family:inherit;font-size:.9rem;transition:.3s;outline:none}
+.in:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--soft)}
+textarea.in{resize:vertical;min-height:120px}
+/* ============ FOOTER ============ */
+footer{border-top:1px solid var(--border);background:var(--bg2);padding:64px 0 0;position:relative;z-index:2;margin-top:44px}
+.f-mono{width:64px;height:64px;margin:-32px auto 40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-family:'Playfair Display';font-weight:800;font-size:1.7rem;color:#14100a;box-shadow:0 12px 30px var(--glow);position:relative;z-index:3}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;padding-bottom:40px}
+.f-col h4{font-size:.98rem;font-weight:900;margin-bottom:18px;position:relative;padding-inline-start:14px;letter-spacing:.02em}
+.f-col h4::before{content:'';position:absolute;inset-inline-start:0;top:4px;bottom:4px;width:2px;border-radius:3px;background:var(--grad)}
+.f-col p{color:var(--muted);font-size:.85rem;line-height:2.1}
+.f-col a{display:block;color:var(--muted);font-size:.85rem;margin-bottom:11px;transition:.25s;width:fit-content}
+.f-col a:hover{color:var(--accent);transform:translateX(calc(4px*var(--dir,1)))}
+html[dir="rtl"] .f-col a{--dir:-1}
+.f-soc{display:flex;gap:9px;margin-top:18px}
+.f-soc a{width:38px;height:38px;border-radius:12px;border:1px solid var(--border);display:grid;place-items:center;transition:.3s}
+.f-soc a:hover{background:var(--grad);color:#14100a;transform:translateY(-3px);border-color:transparent}
+.f-bot{border-top:1px solid var(--border);padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;letter-spacing:.03em}
+.f-bot b{color:var(--accent)}
+/* ============ MODALS / TOAST ============ */
+.modal{position:fixed;inset:0;z-index:1600;display:none;place-items:center;padding:20px;background:rgba(2,5,14,.68);backdrop-filter:blur(10px)}
+.modal.open{display:grid}
+.m-box{background:var(--card);border:1px solid var(--border2);border-radius:26px;width:min(560px,100%);max-height:90vh;overflow:auto;padding:32px;position:relative;animation:popIn .4s;box-shadow:var(--sh)}
+@keyframes popIn{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.m-x{position:absolute;top:18px;inset-inline-end:18px;width:36px;height:36px;border-radius:11px;border:1px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer;font-size:1rem;transition:.3s}
+.m-x:hover{color:#f43f5e;border-color:#f43f5e;transform:rotate(90deg)}
+.m-box h3{font-size:1.25rem;font-weight:900;margin-bottom:6px}
+.m-box .m-sub{color:var(--muted);font-size:.85rem;margin-bottom:20px;line-height:1.95}
+.m-box .form-g{display:grid;gap:15px}
+.vplayer{width:100%;border-radius:17px;background:#000;aspect-ratio:16/9}
+.vplayer iframe{width:100%;height:100%;border:0;border-radius:17px}
+label.fl{font-size:.8rem;font-weight:800;color:var(--muted);display:block;margin-bottom:7px}
+#toast{position:fixed;bottom:30px;inset-inline-start:50%;transform:translate(50%,80px);background:var(--card);border:1px solid var(--glow);border-radius:15px;padding:14px 26px;font-size:.88rem;font-weight:700;z-index:3000;opacity:0;transition:.4s;box-shadow:var(--sh);max-width:90vw}
+html[dir="rtl"] #toast{transform:translate(-50%,80px)}
+#toast.show{opacity:1;transform:translate(50%,0)}
+html[dir="rtl"] #toast.show{transform:translate(-50%,0)}
+#toast.err{border-color:#f43f5e;color:#f43f5e}
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(32px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv-l{transform:translateX(-44px)}.rv-r{transform:translateX(44px)}.rv-z{transform:scale(.92)}
+.rv.in{opacity:1;transform:none}
+/* ============ ADMIN ============ */
+#admin{display:none;min-height:100vh;position:relative;z-index:2}
+#admin.on{display:block}
+.a-shell{display:grid;grid-template-columns:262px 1fr;min-height:100vh}
+.a-side{background:var(--navbg);backdrop-filter:blur(20px);border-inline-end:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:5px;position:sticky;top:0;height:100vh;overflow:auto}
+.a-side .brand{margin-bottom:24px}
+.a-nav{display:flex;align-items:center;gap:11px;padding:12px 15px;border-radius:13px;color:var(--muted);font-size:.9rem;font-weight:700;cursor:pointer;border:1px solid transparent;transition:.28s;width:100%;background:none;text-align:start;font-family:inherit}
+.a-nav:hover{color:var(--text);background:var(--soft)}
+.a-nav.on{color:var(--accent);background:var(--soft);border-color:var(--glow)}
+.a-nav i{font-style:normal;width:22px;text-align:center}
+.a-nav .bde{margin-inline-start:auto;background:#f43f5e;color:#fff;font-size:.62rem;font-weight:900;padding:2px 8px;border-radius:99px}
+.a-foot{margin-top:auto;display:grid;gap:8px;padding-top:16px;border-top:1px solid var(--border)}
+.a-main{padding:26px 32px;min-width:0}
+.a-top{display:flex;align-items:center;gap:14px;margin-bottom:28px;flex-wrap:wrap}
+.a-top h2{font-size:1.4rem;font-weight:900}
+.a-top .a-act{margin-inline-start:auto;display:flex;gap:9px}
+.a-view{display:none;animation:fadeUp .45s both}
+.a-view.on{display:block}
+.stat-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:17px;margin-bottom:26px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:23px;display:flex;gap:15px;align-items:center;transition:.3s;position:relative;overflow:hidden}
+.stat::after{content:'';position:absolute;top:0;inset-inline:0;height:1px;background:linear-gradient(90deg,transparent,var(--glow),transparent);opacity:0;transition:.35s}
+.stat:hover{transform:translateY(-4px);border-color:var(--glow);box-shadow:0 18px 36px var(--soft)}
+.stat:hover::after{opacity:1}
+.stat .ic{width:52px;height:52px;border-radius:15px;background:var(--soft);border:1px solid var(--glow);display:grid;place-items:center;font-size:1.35rem;flex:none}
+.stat b{font-size:1.55rem;display:block}
+.stat span{font-size:.76rem;color:var(--muted);font-weight:700}
+.a-panel{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:26px;margin-bottom:20px}
+.a-panel h3{font-size:1.02rem;font-weight:900;margin-bottom:18px;display:flex;align-items:center;gap:9px}
+.a-panel h3 .btn{margin-inline-start:auto}
+.tbl-w{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:.85rem;min-width:640px}
+.tbl th{text-align:start;padding:12px 14px;color:var(--muted);font-size:.72rem;font-weight:800;border-bottom:1px solid var(--border2);white-space:nowrap;letter-spacing:.05em}
+.tbl td{padding:13px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:hover td{background:var(--soft)}
+.tbl .thumb{width:74px;height:44px;border-radius:9px;object-fit:cover;background:var(--bg2);border:1px solid var(--border)}
+.tbl-actions{display:flex;gap:7px}
+.mini-btn{padding:7px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:.74rem;font-weight:800;cursor:pointer;transition:.25s;font-family:inherit;white-space:nowrap}
+.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
+.mini-btn.dng:hover{border-color:#f43f5e;color:#f43f5e;background:rgba(244,63,94,.08)}
+.mini-btn.ok{background:var(--grad);color:#14100a;border-color:transparent}
+.tag{font-size:.66rem;font-weight:900;padding:4px 11px;border-radius:99px;background:var(--soft);color:var(--accent);border:1px solid var(--glow);white-space:nowrap}
+.drop{border:2px dashed var(--border2);border-radius:18px;padding:38px 20px;text-align:center;cursor:pointer;transition:.3s;color:var(--muted);font-size:.9rem}
+.drop:hover,.drop.drag{border-color:var(--accent);background:var(--soft);color:var(--accent)}
+.drop i{font-style:normal;font-size:2.2rem;display:block;margin-bottom:10px}
+.pbar{height:7px;border-radius:99px;background:var(--bg2);border:1px solid var(--border);overflow:hidden;margin-top:14px;display:none}
+.pbar.show{display:block}
+.pbar i{display:block;height:100%;width:0;background:var(--grad);transition:width .2s;box-shadow:0 0 10px var(--glow)}
+.acc-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.acc-grid .full{grid-column:1/-1}
+.field{display:grid;gap:7px}
+.field label{font-size:.78rem;font-weight:800;color:var(--muted)}
+.msg-item{border:1px solid var(--border);border-radius:15px;padding:17px;margin-bottom:12px;transition:.3s;cursor:pointer;background:var(--card2)}
+.msg-item:hover{border-color:var(--glow)}
+.msg-item.unread{border-inline-start:3px solid var(--accent)}
+.msg-item .mh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.msg-item .mh b{font-size:.9rem}
+.msg-item p{color:var(--muted);font-size:.85rem;line-height:1.9}
+.color-dots{display:flex;gap:10px;flex-wrap:wrap}
+.color-dots button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;transition:.25s}
+.color-dots button.on{transform:scale(1.15);border-color:var(--text)}
+/* admin login — hidden gate */
+.a-login{min-height:100vh;display:grid;place-items:center;padding:20px;position:relative}
+.a-login::before{content:'';position:absolute;width:480px;height:480px;border-radius:50%;background:var(--soft);filter:blur(110px);opacity:.6;animation:orbFloat 9s ease-in-out infinite}
+.a-login .m-box{width:min(420px,100%);text-align:center;z-index:2}
+.a-login .logo-big{width:70px;height:70px;border-radius:22px;background:var(--grad);display:grid;place-items:center;font-family:'Playfair Display';font-weight:800;font-size:2.1rem;color:#14100a;margin:0 auto 20px;box-shadow:0 16px 38px var(--glow)}
+.a-login .form-g{text-align:start}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+/* ============ RESPONSIVE ============ */
+@media(max-width:1060px){.hero-g{grid-template-columns:1fr;gap:64px}.hv{max-width:520px;margin:0 auto}.about-g{grid-template-columns:1fr;gap:54px}.ct-g{grid-template-columns:1fr}.f-grid{grid-template-columns:1fr 1fr}.vtxt{display:none}}
+@media(max-width:860px){.nav-ls{display:none;position:absolute;top:76px;inset-inline:0;background:var(--navbg);backdrop-filter:blur(22px);border-bottom:1px solid var(--border);flex-direction:column;padding:16px 22px;gap:4px}
+.nav-ls.open{display:flex}.burger{display:grid}.a-shell{grid-template-columns:1fr}.a-side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center}.a-side .brand{margin-bottom:0;width:100%}.a-foot{margin-top:0;border:none;padding:0;display:flex}.h-stats{grid-template-columns:repeat(2,1fr)}.h-stat:nth-child(3)::before{display:none}.fcard{display:none}.acc-grid{grid-template-columns:1fr}.scroll-ind{display:none}}
+@media(max-width:560px){.f-row{grid-template-columns:1fr}.section{padding:74px 0}.tst{padding:34px 24px}.cta-band{padding:48px 24px}.a-main{padding:18px}}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="cursor" id="cursor"></div>
+<div id="sprog"></div>
+
+<!-- PRELOADER -->
+<div id="pre"><div class="pre-box">
+  <div class="pre-ring"><b>M</b></div>
+  <div class="pre-logo">MAHAK<small id="preTag">آکادمی حسابداری ماهک</small></div>
+  <div class="pre-bar"><i id="preBar"></i></div><div id="prePct">0%</div>
+</div></div>
+
+<!-- ============ MAIN SITE (no admin button — access only via URL) ============ -->
+<div id="site">
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#home" class="brand"><span class="logo">M</span><span><span id="brandName">آکادمی ماهک</span><small id="brandTag">MAHAK · EST. 2012</small></span></a>
+    <nav class="nav-ls" id="navLs">
+      <a href="#home" data-i18n="nav_home" data-spy="home"></a>
+      <a href="#about" data-i18n="nav_about" data-spy="about"></a>
+      <a href="#courses" data-i18n="nav_courses" data-spy="courses"></a>
+      <a href="#videos" data-i18n="nav_videos" data-spy="videos"></a>
+      <a href="#pricing" data-i18n="nav_pricing" data-spy="pricing"></a>
+      <a href="#faq" data-i18n="nav_faq" data-spy="faq"></a>
+      <a href="#contact" data-i18n="nav_contact" data-spy="contact"></a>
+    </nav>
+    <div class="nav-act">
+      <div style="position:relative">
+        <button class="icb" id="palBtn" title="Theme color">🎨</button>
+        <div class="pal" id="palPop"></div>
+      </div>
+      <button class="icb" id="langBtn" title="Language">🌐 <b id="langLbl" style="font-size:.7rem"></b></button>
+      <button class="icb" id="thBtn" title="Dark / Light">🌙</button>
+      <button class="icb burger" id="burger">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb1"></div><div class="orb orb2"></div>
+  <div class="vtxt">MAHAK&nbsp;&nbsp;·&nbsp;&nbsp;ACCOUNTING&nbsp;&nbsp;ACADEMY&nbsp;&nbsp;·&nbsp;&nbsp;EST.&nbsp;&nbsp;2012</div>
+  <div class="wrap hero-g">
+    <div>
+      <span class="h-badge"><i></i><span data-i18n="hero_badge"></span></span>
+      <h1><span id="heroT"></span> <span class="grad" id="heroG"></span></h1>
+      <div class="typed-line"><span data-i18n="hero_typed_pre"></span> <b id="typed"></b></div>
+      <p class="sub" data-i18n="hero_desc"></p>
+      <div class="hero-cta">
+        <button class="btn btn-p" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})" data-i18n="hero_cta1"></button>
+        <button class="btn btn-g" onclick="document.getElementById('videos').scrollIntoView({behavior:'smooth'})" data-i18n="hero_cta2"></button>
+      </div>
+      <div class="h-stats" id="hStats">
+        <div class="h-stat"><b data-count="2500" data-suf="+">0</b><span data-i18n="stat_students"></span></div>
+        <div class="h-stat"><b data-count="12" data-suf="+">0</b><span data-i18n="stat_courses"></span></div>
+        <div class="h-stat"><b data-count="320" data-suf="+">0</b><span data-i18n="stat_hours"></span></div>
+        <div class="h-stat"><b data-count="98" data-suf="٪">0</b><span data-i18n="stat_sat"></span></div>
+      </div>
+    </div>
+    <div class="hv">
+      <div class="fcard f1"><em>🎓</em><span data-i18n="fc1"></span></div>
+      <div class="fcard f2"><em>🔥</em><span data-i18n="fc2"></span></div>
+      <div class="fcard f3"><em>⚡</em><span data-i18n="fc3"></span></div>
+      <div class="hv-card">
+        <div class="hv-head">
+          <div class="hv-av">م</div>
+          <div><b data-i18n="hv_title"></b><span data-i18n="hv_sub"></span></div>
+          <div class="hv-ring"><svg width="58" height="58"><circle class="bgc" cx="29" cy="29" r="24"/><circle class="fgc" cx="29" cy="29" r="24"/></svg><b>86%</b></div>
+        </div>
+        <div class="bars" id="bars"></div>
+        <div class="lessons" id="lsns"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-ind"><span></span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq"><div class="mq-t" id="mqT"></div></div>
+
+<div class="lux-div"><span>✦ ✦ ✦</span></div>
+
+<!-- ABOUT -->
+<section class="section" id="about"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="about_kicker"></span><h2 data-i18n="about_t"></h2><p data-i18n="about_s"></p></div>
+  <div class="about-g">
+    <div class="ab-visual rv-z rv">
+      <div class="ab-ring"><div class="ab-core"><b>M</b></div></div>
+      <div class="ab-badge b1"><i>🏆</i><span data-i18n="ab_b1"></span></div>
+      <div class="ab-badge b2"><i>📖</i><span data-i18n="ab_b2"></span></div>
+    </div>
+    <div class="ab-text rv">
+      <h3 data-i18n="about_h"></h3>
+      <p data-i18n="about_p1"></p>
+      <p data-i18n="about_p2"></p>
+      <div class="ab-feats">
+        <div class="ab-feat"><i>✔</i><span data-i18n="af1"></span></div>
+        <div class="ab-feat"><i>✔</i><span data-i18n="af2"></span></div>
+        <div class="ab-feat"><i>✔</i><span data-i18n="af3"></span></div>
+        <div class="ab-feat"><i>✔</i><span data-i18n="af4"></span></div>
+      </div>
+      <div class="skill"><div class="lbl"><span data-i18n="sb1"></span><b>95%</b></div><div class="tr"><i style="--w:95%"></i></div></div>
+      <div class="skill"><div class="lbl"><span data-i18n="sb2"></span><b>90%</b></div><div class="tr"><i style="--w:90%"></i></div></div>
+      <div class="skill"><div class="lbl"><span data-i18n="sb3"></span><b>88%</b></div><div class="tr"><i style="--w:88%"></i></div></div>
+      <button class="btn btn-p" style="margin-top:18px" onclick="document.getElementById('courses').scrollIntoView({behavior:'smooth'})" data-i18n="about_btn"></button>
+    </div>
+  </div>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- COURSES -->
+<section class="section" id="courses" style="background:var(--bg2);border-block:1px solid var(--border)"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="courses_kicker"></span><h2 data-i18n="courses_t"></h2><p data-i18n="courses_s"></p></div>
+  <div class="filters rv" id="filters"></div>
+  <div class="c-grid" id="cGrid"></div>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- VIDEOS -->
+<section class="section" id="videos"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="videos_kicker"></span><h2 data-i18n="videos_t"></h2><p data-i18n="videos_s"></p></div>
+  <div id="vGrid" class="v-grid"></div>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- INSTRUCTORS -->
+<section class="section" id="instructors" style="background:var(--bg2);border-block:1px solid var(--border)"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="inst_kicker"></span><h2 data-i18n="inst_t"></h2><p data-i18n="inst_s"></p></div>
+  <div class="i-grid" id="iGrid"></div>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- TESTIMONIALS -->
+<section class="section" id="testimonials"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="tst_kicker"></span><h2 data-i18n="tst_t"></h2><p data-i18n="tst_s"></p></div>
+  <div class="tst-wrap rv">
+    <div class="tst-vp"><div class="tst-track" id="tstTrack"></div></div>
+    <div class="tst-nav"><button class="icb" id="tstPrev">›</button><div id="tstDots" style="display:flex;gap:9px;align-items:center"></div><button class="icb" id="tstNext">‹</button></div>
+  </div>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- PRICING -->
+<section class="section" id="pricing" style="background:var(--bg2);border-block:1px solid var(--border)"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="pr_kicker"></span><h2 data-i18n="pr_t"></h2><p data-i18n="pr_s"></p></div>
+  <div class="p-grid" id="pGrid"></div>
+  <p style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:28px" data-i18n="pr_note"></p>
+</div></section>
+
+<div class="lux-div"><span>✦</span></div>
+
+<!-- FAQ -->
+<section class="section" id="faq"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="faq_kicker"></span><h2 data-i18n="faq_t"></h2><p data-i18n="faq_s"></p></div>
+  <div class="faq-list" id="faqList"></div>
+</div></section>
+
+<!-- CTA -->
+<section style="padding-top:0;position:relative;z-index:2"><div class="wrap">
+  <div class="cta-band rv">
+    <h2 data-i18n="cta_t"></h2><p data-i18n="cta_s"></p>
+    <button class="btn btn-p" onclick="openEnroll()" data-i18n="cta_btn"></button>
+  </div>
+</div></section>
+
+<!-- CONTACT -->
+<section class="section" id="contact" style="padding-top:0"><div class="wrap">
+  <div class="sec-head rv"><span class="kicker" data-i18n="ct_kicker"></span><h2 data-i18n="ct_t"></h2><p data-i18n="ct_s"></p></div>
+  <div class="ct-g">
+    <div class="ct-info rv-r rv" id="ctInfo"></div>
+    <form class="cform rv-l rv" id="ctForm">
+      <div class="f-row">
+        <div class="field"><label data-i18n="f_name"></label><input class="in" id="ctName" data-i18n-ph="f_name_ph" required></div>
+        <div class="field"><label data-i18n="f_email"></label><input class="in" id="ctEmail" type="email" data-i18n-ph="f_email_ph" required></div>
+      </div>
+      <div class="field"><label data-i18n="f_msg"></label><textarea class="in" id="ctMsg" data-i18n-ph="f_msg_ph" required></textarea></div>
+      <button class="btn btn-p" type="submit" data-i18n="f_send" style="justify-content:center"></button>
+    </form>
+  </div>
+</div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-mono">M</div>
+    <div class="f-grid">
+      <div class="f-col">
+        <a href="#home" class="brand" style="margin-bottom:18px"><span class="logo">M</span><span><span id="footName"></span><small id="footTag">MAHAK · EST. 2012</small></span></a>
+        <p data-i18n="f_about"></p>
+        <div class="f-soc" id="fSoc"></div>
+      </div>
+      <div class="f-col"><h4 data-i18n="f_links"></h4>
+        <a href="#about" data-i18n="nav_about"></a><a href="#courses" data-i18n="nav_courses"></a><a href="#videos" data-i18n="nav_videos"></a><a href="#pricing" data-i18n="nav_pricing"></a><a href="#contact" data-i18n="nav_contact"></a>
+      </div>
+      <div class="f-col"><h4 data-i18n="f_courses"></h4><div id="footCourses"></div></div>
+      <div class="f-col"><h4 data-i18n="f_contact"></h4>
+        <p id="footAddr" style="margin-bottom:11px"></p><p id="footPhone" style="margin-bottom:11px;direction:ltr;text-align:start"></p><p id="footEmail"></p>
+      </div>
+    </div>
+    <div class="f-bot"><span data-i18n="f_rights"></span><span data-i18n="f_made"></span></div>
+  </div>
+</footer>
+</div><!-- /site -->
+
+<button id="btop">↑</button>
+
+<!-- ============ ADMIN (URL-ONLY GATE: index.html#/admin) ============ -->
+<div id="admin">
+  <div class="a-login" id="aLogin">
+    <div class="m-box" id="loginBox">
+      <div class="logo-big">M</div>
+      <h3 data-i18n="a_login_t"></h3>
+      <p class="m-sub" data-i18n="a_login_s"></p>
+      <form class="form-g" id="loginForm">
+        <div class="field"><label data-i18n="a_user"></label><input class="in" id="aUser" autocomplete="username"></div>
+        <div class="field"><label data-i18n="a_pass"></label><input class="in" id="aPass" type="password" autocomplete="current-password"></div>
+        <button class="btn btn-p" style="justify-content:center" type="submit" data-i18n="a_login_btn"></button>
+      </form>
+      <p style="color:var(--muted);font-size:.7rem;margin-top:16px;letter-spacing:.05em" data-i18n="a_hint"></p>
+    </div>
+  </div>
+  <div class="a-shell" id="aShell" style="display:none">
+    <aside class="a-side">
+      <a href="#/" class="brand"><span class="logo">M</span><span><span id="admBrand"></span><small>CONTROL PANEL</small></span></a>
+      <button class="a-nav on" data-tab="dash"><i>📊</i><span data-i18n="a_dash"></span></button>
+      <button class="a-nav" data-tab="courses"><i>📚</i><span data-i18n="a_courses"></span></button>
+      <button class="a-nav" data-tab="videos"><i>🎬</i><span data-i18n="a_videos"></span></button>
+      <button class="a-nav" data-tab="tst"><i>💬</i><span data-i18n="a_tst"></span></button>
+      <button class="a-nav" data-tab="msgs"><i>📩</i><span data-i18n="a_msgs"></span><span class="bde" id="msgBadge" style="display:none">0</span></button>
+      <button class="a-nav" data-tab="enr"><i>📝</i><span data-i18n="a_enrolls"></span></button>
+      <button class="a-nav" data-tab="set"><i>⚙️</i><span data-i18n="a_settings"></span></button>
+      <div class="a-foot">
+        <button class="a-nav" onclick="location.hash='#/'"><i>🏠</i><span data-i18n="a_site"></span></button>
+        <button class="a-nav" id="aLogout"><i>🚪</i><span data-i18n="a_logout"></span></button>
+      </div>
+    </aside>
+    <main class="a-main">
+      <div class="a-top">
+        <h2 id="aTitle"></h2>
+        <div class="a-act">
+          <button class="icb" onclick="toggleLang()"><b id="langLbl2" style="font-size:.7rem"></b></button>
+          <button class="icb" onclick="toggleTheme()" id="admTh">🌙</button>
+        </div>
+      </div>
+
+      <div class="a-view on" id="v-dash">
+        <div class="stat-g" id="dashStats"></div>
+        <div class="a-panel"><h3 data-i18n="a_recent"></h3><div id="recentList"></div></div>
+        <div class="a-panel"><h3 data-i18n="a_storage"></h3><div id="storageInfo" style="color:var(--muted);font-size:.88rem;line-height:2.2"></div></div>
+      </div>
+
+      <div class="a-view" id="v-courses">
+        <div class="a-panel"><h3><span data-i18n="a_courses"></span><button class="mini-btn ok" style="padding:10px 20px" onclick="openCourseForm()" data-i18n="a_add_course"></button></h3>
+          <div class="tbl-w"><table class="tbl" id="cTbl"></table></div>
+        </div>
+      </div>
+
+      <div class="a-view" id="v-videos">
+        <div class="a-panel">
+          <h3 data-i18n="a_upload_t"></h3>
+          <div class="drop" id="drop"><i>☁️</i><span data-i18n="a_drop"></span><input type="file" id="vFile" accept="video/*" hidden></div>
+          <div class="pbar" id="upBar"><i id="upFill"></i></div>
+          <div class="acc-grid" style="margin-top:18px">
+            <div class="field"><label data-i18n="a_v_title"></label><input class="in" id="vTitle"></div>
+            <div class="field"><label data-i18n="a_v_course"></label><select class="in" id="vCourse"></select></div>
+            <div class="field full"><label data-i18n="a_v_desc"></label><textarea class="in" id="vDesc" rows="2"></textarea></div>
+            <div class="field"><label data-i18n="a_v_url"></label><input class="in" id="vUrl" dir="ltr" placeholder="https://..."></div>
+            <div class="field" style="justify-content:end;display:flex;align-items:end"><button class="btn btn-p" style="width:100%;justify-content:center" onclick="saveVideo()" data-i18n="a_upload_btn"></button></div>
+          </div>
+        </div>
+        <div class="a-panel"><h3 data-i18n="a_videos"></h3><div class="tbl-w"><table class="tbl" id="vTbl"></table></div></div>
+      </div>
+
+      <div class="a-view" id="v-tst">
+        <div class="a-panel"><h3 data-i18n="a_tst_add"></h3>
+          <div class="acc-grid">
+            <div class="field"><label data-i18n="a_t_name"></label><input class="in" id="tName"></div>
+            <div class="field"><label data-i18n="a_t_name_en"></label><input class="in" id="tNameEn"></div>
+            <div class="field"><label data-i18n="a_t_role"></label><input class="in" id="tRole"></div>
+            <div class="field"><label data-i18n="a_t_role_en"></label><input class="in" id="tRoleEn"></div>
+            <div class="field full"><label data-i18n="a_t_text"></label><textarea class="in" id="tText" rows="2"></textarea></div>
+            <div class="field full" style="display:flex;justify-content:end"><button class="btn btn-p" onclick="addTst()" data-i18n="a_save"></button></div>
+          </div>
+        </div>
+        <div class="a-panel"><div class="tbl-w"><table class="tbl" id="tTbl"></table></div></div>
+      </div>
+
+      <div class="a-view" id="v-msgs"><div class="a-panel"><h3 data-i18n="a_msgs"></h3><div id="msgList"></div></div></div>
+      <div class="a-view" id="v-enr"><div class="a-panel"><h3 data-i18n="a_enrolls"></h3><div class="tbl-w"><table class="tbl" id="eTbl"></table></div></div></div>
+
+      <div class="a-view" id="v-set">
+        <div class="a-panel"><h3 data-i18n="a_settings_t"></h3>
+          <div class="acc-grid">
+            <div class="field"><label data-i18n="a_s_name_fa"></label><input class="in" id="sNameFa"></div>
+            <div class="field"><label data-i18n="a_s_name_en"></label><input class="in" id="sNameEn"></div>
+            <div class="field"><label data-i18n="a_s_hero_fa"></label><input class="in" id="sHeroFa"></div>
+            <div class="field"><label data-i18n="a_s_hero_g_fa"></label><input class="in" id="sHeroGFa"></div>
+            <div class="field"><label data-i18n="a_s_hero_en"></label><input class="in" id="sHeroEn"></div>
+            <div class="field"><label data-i18n="a_s_hero_g_en"></label><input class="in" id="sHeroGEn"></div>
+            <div class="field"><label data-i18n="a_s_phone"></label><input class="in" id="sPhone" dir="ltr"></div>
+            <div class="field"><label data-i18n="a_s_email"></label><input class="in" id="sEmail" dir="ltr"></div>
+            <div class="field full"><label data-i18n="a_s_addr"></label><input class="in" id="sAddr"></div>
+            <div class="field"><label data-i18n="a_s_insta"></label><input class="in" id="sInsta" dir="ltr"></div>
+            <div class="field"><label data-i18n="a_s_tg"></label><input class="in" id="sTg" dir="ltr"></div>
+            <div class="field full"><label data-i18n="a_s_accent"></label><div class="color-dots" id="admDots"></div></div>
+          </div>
+          <div style="display:flex;justify-content:end;margin-top:20px"><button class="btn btn-p" onclick="saveSettings()" data-i18n="a_save_settings"></button></div>
+        </div>
+        <div class="a-panel"><h3 data-i18n="a_data_t"></h3>
+          <div style="display:flex;gap:11px;flex-wrap:wrap">
+            <button class="mini-btn ok" onclick="exportData()" data-i18n="a_export"></button>
+            <button class="mini-btn" onclick="$('#impFile').click()" data-i18n="a_import"></button>
+            <input type="file" id="impFile" accept=".json" hidden>
+            <button class="mini-btn dng" onclick="resetAll()" data-i18n="a_reset"></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal" id="mCourse"><div class="m-box">
+  <button class="m-x" onclick="closeModal('mCourse')">✕</button>
+  <div id="mCourseBody"></div>
+</div></div>
+
+<div class="modal" id="mEnroll"><div class="m-box">
+  <button class="m-x" onclick="closeModal('mEnroll')">✕</button>
+  <h3 data-i18n="m_enroll_t"></h3><p class="m-sub" data-i18n="m_enroll_s"></p>
+  <form class="form-g" id="enrollForm">
+    <div class="field"><label data-i18n="m_name"></label><input class="in" id="eName" required></div>
+    <div class="field"><label data-i18n="m_phone"></label><input class="in" id="ePhone" dir="ltr" required></div>
+    <div class="field"><label data-i18n="m_course"></label><select class="in" id="eCourse"></select></div>
+    <button class="btn btn-p" style="justify-content:center" type="submit" data-i18n="m_submit"></button>
+  </form>
+</div></div>
+
+<div class="modal" id="mVideo"><div class="m-box" style="width:min(860px,100%)">
+  <button class="m-x" onclick="closeVideo()">✕</button>
+  <h3 id="mVTitle" style="margin-bottom:14px"></h3>
+  <div id="mVPlayer"></div>
+  <p id="mVDesc" style="color:var(--muted);font-size:.88rem;line-height:2;margin-top:14px"></p>
+</div></div>
+
+<div class="modal" id="mCForm"><div class="m-box" style="width:min(640px,100%)">
+  <button class="m-x" onclick="closeModal('mCForm')">✕</button>
+  <h3 id="cfTitle"></h3>
+  <div class="acc-grid" style="margin-top:18px">
+    <div class="field"><label data-i18n="a_c_title_fa"></label><input class="in" id="cfTFa"></div>
+    <div class="field"><label data-i18n="a_c_title_en"></label><input class="in" id="cfTEn"></div>
+    <div class="field full"><label data-i18n="a_c_desc_fa"></label><textarea class="in" id="cfDFa" rows="2"></textarea></div>
+    <div class="field full"><label data-i18n="a_c_desc_en"></label><textarea class="in" id="cfDEn" rows="2"></textarea></div>
+    <div class="field"><label data-i18n="a_c_level"></label><select class="in" id="cfLevel"><option value="basic"></option><option value="mid"></option><option value="advanced"></option></select></div>
+    <div class="field"><label data-i18n="a_c_icon"></label><input class="in" id="cfIcon" placeholder="📊"></div>
+    <div class="field"><label data-i18n="a_c_price"></label><input class="in" id="cfPrice" type="number" dir="ltr"></div>
+    <div class="field"><label data-i18n="a_c_duration"></label><input class="in" id="cfDur"></div>
+    <div class="field"><label data-i18n="a_c_lessons"></label><input class="in" id="cfLessons" type="number" dir="ltr"></div>
+    <div class="field"><label data-i18n="a_c_students"></label><input class="in" id="cfStudents" type="number" dir="ltr"></div>
+    <div class="field"><label data-i18n="a_c_tag"></label><input class="in" id="cfTag"></div>
+    <div class="field full" style="display:flex;gap:10px;justify-content:end"><button class="btn btn-g" onclick="closeModal('mCForm')" data-i18n="a_cancel"></button><button class="btn btn-p" onclick="saveCourse()" data-i18n="a_save"></button></div>
+  </div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Number(n).toLocaleString('en-US');
+const dstr=t=>new Date(t).toLocaleDateString(state.lang==='fa'?'fa-IR':'en-US');
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('mahak_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:(k,v)=>localStorage.setItem('mahak_'+k,JSON.stringify(v)),del:k=>localStorage.removeItem('mahak_'+k)};
+function toast(msg,err){const t=$('#toast');t.textContent=(err?'⚠ ':'✓ ')+msg;t.className=err?'err show':'show';clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+
+/* ================= I18N ================= */
+const I18N={
+fa:{nav_home:'خانه',nav_about:'درباره ما',nav_courses:'دوره‌ها',nav_videos:'ویدیوها',nav_pricing:'تعرفه‌ها',nav_faq:'سوالات',nav_contact:'تماس',
+hero_badge:'آکادمی تخصصی حسابداری ماهک',hero_typed_pre:'از صفر تا',hero_desc:'با اساتید مجرب، پروژه‌های واقعی بازار کار و گواهینامه معتبر، حسابدار حرفه‌ای شوید. مسیر یادگیری شما را ما هموار می‌کنیم.',
+hero_cta1:'شروع یادگیری',hero_cta2:'مشاهده ویدیوها',stat_students:'دانشجوی فعال',stat_courses:'دوره تخصصی',stat_hours:'ساعت آموزش',stat_sat:'رضایت دانشجویان',
+fc1:'گواهینامه معتبر',fc2:'+۲,۵۰۰ دانشجو',fc3:'پشتیبانی ۲۴/۷',hv_title:'دوره من: حسابداری مالی',hv_sub:'پیشرفت شما در این ترم',lsn1:'معادله حسابداری',lsn2:'ثبت سند روزنامه',lsn3:'تراز آزمایشی',
+about_kicker:'درباره آکادمی',about_t:'چرا آکادمی ماهک بهترین انتخاب است؟',about_s:'ما با ترکیب دانش آکادمیک و تجربه عملی، بهترین مسیر یادگیری حسابداری را ارائه می‌دهیم.',
+about_h:'مسیر حرفه‌ای شدن، از اینجا شروع می‌شود',about_p1:'آکادمی ماهک با بیش از یک دهه تجربه در آموزش حسابداری، تاکنون هزاران دانشجو را به بازار کار رسانده است. دوره‌های ما بر پایه نیازهای واقعی صنعت طراحی شده‌اند.',
+about_p2:'از اصول اولیه تا تحلیل پیشرفته صورت‌های مالی، در کنار تسلط بر نرم‌افزارهای روز، همه‌چیز را به‌صورت پروژه‌محور یاد می‌گیرید.',
+af1:'اساتید رسمی و مجرب',af2:'پروژه‌های واقعی',af3:'گواهینامه پایان دوره',af4:'پشتیبانی مادام‌العمر',sb1:'حسابداری مالی',sb2:'نرم‌افزارهای حسابداری',sb3:'قوانین مالیاتی',about_btn:'مشاهده دوره‌ها',
+courses_kicker:'دوره‌های آموزشی',courses_t:'دوره‌های تخصصی حسابداری',courses_s:'از مقدماتی تا پیشرفته؛ مسیر یادگیری خود را انتخاب کنید.',
+f_all:'همه',f_basic:'مقدماتی',f_mid:'متوسط',f_advanced:'پیشرفته',c_students:'دانشجو',c_lessons:'درس',c_hours:'ساعت',c_enroll:'ثبت‌نام',c_details:'جزئیات',toman:'تومان',free:'رایگان',
+videos_kicker:'آموزش ویدیویی',videos_t:'ویدیوهای آموزشی رایگان',videos_s:'نمونه‌ای از آموزش‌های آکادمی را به‌صورت رایگان تماشا کنید.',videos_empty:'هنوز ویدیویی منتشر نشده است — از پنل مدیریت می‌توانید ویدیو آپلود کنید!',v_free:'رایگان',
+inst_kicker:'اساتید',inst_t:'با بهترین‌ها یاد بگیرید',inst_s:'تیمی از اساتید رسمی با سال‌ها تجربه آموزشی و اجرایی.',
+tst_kicker:'نظرات دانشجویان',tst_t:'آن‌ها که موفق شدند',tst_s:'روایت دانشجویانی که با ماهک به هدفشان رسیدند.',
+pr_kicker:'تعرفه عضویت',pr_t:'پلن مناسب خود را انتخاب کنید',pr_s:'دسترسی شفاف و منعطف به تمام امکانات آکادمی.',pr_popular:'پیشنهاد ویژه',pr_choose:'انتخاب پلن',pr_month:'تومان / دوره',pr_call:'تماس بگیرید',pr_note:'* ضمانت بازگشت وجه تا ۷ روز بدون قید و شرط',
+faq_kicker:'سوالات متداول',faq_t:'هر چه باید بدانید',faq_s:'پاسخ پرتکرارترین سوالات شما درباره دوره‌ها.',
+cta_t:'همین امروز اولین قدم را بردارید',cta_s:'ثبت‌نام کنید و به بیش از ۲۵۰۰ دانشجوی حرفه‌ای بپیوندید. مشاوره اولیه رایگان است!',cta_btn:'ثبت‌نام رایگان مشاوره',
+ct_kicker:'ارتباط با ما',ct_t:'منتظر پیام شما هستیم',ct_s:'برای مشاوره، هماهنگی کلاس‌ها یا همکاری با ما در تماس باشید.',
+f_name:'نام و نام خانوادگی',f_name_ph:'مثلا: علی رضایی',f_email:'ایمیل',f_email_ph:'example@mail.com',f_msg:'پیام شما',f_msg_ph:'پیام خود را بنویسید...',f_send:'ارسال پیام',
+i_phone:'تلفن تماس',i_email:'ایمیل',i_addr:'آدرس آکادمی',i_soc:'شبکه‌های اجتماعی',
+f_about:'آکادمی تخصصی حسابداری ماهک؛ مسیر حرفه‌ای شدن شما از صفر تا صد.',f_links:'دسترسی سریع',f_courses:'دوره‌های پرطرفدار',f_contact:'اطلاعات تماس',f_rights:'© ۱۴۰۳ آکادمی ماهک — تمامی حقوق محفوظ است.',f_made:'ساخته‌شده با ❤ برای حسابداران آینده',
+m_enroll_t:'ثبت‌نام در آکادمی ماهک',m_enroll_s:'فرم زیر را پر کنید؛ کارشناسان ما حداکثر تا ۲۴ ساعت با شما تماس می‌گیرند.',m_name:'نام کامل',m_phone:'شماره تماس',m_course:'دوره مورد نظر',m_submit:'ثبت و ارسال',
+t_msg_sent:'پیام شما با موفقیت ارسال شد',t_enroll_ok:'ثبت‌نام شما انجام شد؛ به‌زودی تماس می‌گیریم',t_required:'لطفا همه فیلدها را پر کنید',
+a_login_t:'ورود به پنل مدیریت',a_login_s:'دسترسی محدود — فقط برای مدیر آکادمی',a_user:'نام کاربری',a_pass:'گذرواژه',a_login_btn:'ورود',a_hint:'نام کاربری admin — گذرواژه mahak2024',
+a_dash:'داشبورد',a_courses:'مدیریت دوره‌ها',a_videos:'ویدیوهای آموزشی',a_tst:'نظرات دانشجویان',a_msgs:'صندوق پیام‌ها',a_enrolls:'ثبت‌نام‌ها',a_settings:'تنظیمات سایت',a_logout:'خروج',a_site:'مشاهده سایت',
+a_stat_courses:'دوره فعال',a_stat_videos:'ویدیو منتشرشده',a_stat_msgs:'پیام خوانده‌نشده',a_stat_enr:'ثبت‌نام ثبت‌شده',a_recent:'فعالیت‌های اخیر',a_storage:'میزان مصرف حافظه مرورگر',
+a_add_course:'+ افزودن دوره',a_edit:'ویرایش',a_delete:'حذف',a_save:'ذخیره',a_cancel:'انصراف',a_confirm:'آیا مطمئن هستید؟',
+a_upload_t:'آپلود ویدیو جدید',a_drop:'ویدیو را اینجا رها کنید یا برای انتخاب کلیک کنید',a_v_title:'عنوان ویدیو',a_v_desc:'توضیحات',a_v_course:'دوره مرتبط',a_v_course_none:'— بدون دوره —',a_v_url:'یا لینک ویدیو (یوتیوب / MP4 مستقیم)',a_upload_btn:'انتشار ویدیو',a_v_none:'هنوز ویدیویی آپلود نشده است',
+a_tst_add:'افزودن نظر جدید',a_t_name:'نام (فارسی)',a_t_name_en:'نام (انگلیسی)',a_t_role:'سمت (فارسی)',a_t_role_en:'سمت (انگلیسی)',a_t_text:'متن نظر',
+a_settings_t:'تنظیمات عمومی سایت',a_s_name_fa:'نام آکادمی (فارسی)',a_s_name_en:'نام آکادمی (انگلیسی)',a_s_hero_fa:'تیتر اصلی (فارسی)',a_s_hero_g_fa:'کلمه گرادیانی (فارسی)',a_s_hero_en:'تیتر اصلی (انگلیسی)',a_s_hero_g_en:'کلمه گرادیانی (انگلیسی)',a_s_phone:'تلفن',a_s_email:'ایمیل',a_s_addr:'آدرس',a_s_insta:'اینستاگرام',a_s_tg:'تلگرام',a_s_accent:'رنگ اصلی قالب',a_save_settings:'ذخیره تنظیمات',
+a_data_t:'پشتیبان‌گیری داده‌ها',a_export:'دانلود پشتیبان (JSON)',a_import:'بازیابی پشتیبان',a_reset:'بازنشانی کامل',
+a_c_title_fa:'عنوان (فارسی)',a_c_title_en:'عنوان (انگلیسی)',a_c_desc_fa:'توضیحات (فارسی)',a_c_desc_en:'توضیحات (انگلیسی)',a_c_level:'سطح',a_c_icon:'آیکون (ایموجی)',a_c_price:'قیمت (تومان)',a_c_duration:'مدت (مثلا ۲۴ ساعت)',a_c_lessons:'تعداد درس',a_c_students:'تعداد دانشجو',a_c_tag:'برچسب (اختیاری)',
+a_size:'حجم',a_course:'دوره',a_date:'تاریخ',a_actions:'عملیات',a_enr_name:'نام',a_enr_phone:'تماس',a_enr_course:'دوره',
+t_saved:'با موفقیت ذخیره شد',t_deleted:'حذف شد',t_login_ok:'خوش آمدید مدیر ماهک 👑',t_login_err:'نام کاربری یا گذرواژه اشتباه است',t_video_ok:'ویدیو با موفقیت منتشر شد',t_settings_ok:'تنظیمات ذخیره شد',t_export_ok:'فایل پشتیبان دانلود شد',t_import_ok:'پشتیبان بازیابی شد',t_reset_ok:'همه‌چیز بازنشانی شد',t_file_only:'فقط فایل ویدیو انتخاب کنید',
+lv_basic:'مقدماتی',lv_mid:'متوسط',lv_advanced:'پیشرفته',bestseller:'پرفروش',new:'جدید',play:'پخش',pub:'منتشرشده',draft:'پیش‌نویس'},
+en:{nav_home:'Home',nav_about:'About',nav_courses:'Courses',nav_videos:'Videos',nav_pricing:'Pricing',nav_faq:'FAQ',nav_contact:'Contact',
+hero_badge:'Mahak Professional Accounting Academy',hero_typed_pre:'From zero to',hero_desc:'Become a professional accountant with expert instructors, real-world projects and a valid certificate. We pave your learning path.',
+hero_cta1:'Start Learning',hero_cta2:'Watch Videos',stat_students:'Active Students',stat_courses:'Pro Courses',stat_hours:'Teaching Hours',stat_sat:'Student Satisfaction',
+fc1:'Valid Certificate',fc2:'+2,500 Students',fc3:'24/7 Support',hv_title:'My Course: Financial Accounting',hv_sub:'Your progress this term',lsn1:'Accounting Equation',lsn2:'Journal Entries',lsn3:'Trial Balance',
+about_kicker:'About the Academy',about_t:'Why Mahak Academy is the best choice?',about_s:'We combine academic knowledge with hands-on experience to deliver the finest accounting education.',
+about_h:'Your professional journey starts here',about_p1:'With over a decade of experience, Mahak Academy has helped thousands of students enter the job market. Our courses are designed around real industry needs.',
+about_p2:'From fundamentals to advanced financial analysis — plus mastery of modern software — you learn everything through real projects.',
+af1:'Certified Instructors',af2:'Real Projects',af3:'Course Certificate',af4:'Lifetime Support',sb1:'Financial Accounting',sb2:'Accounting Software',sb3:'Tax Regulations',about_btn:'Browse Courses',
+courses_kicker:'Our Courses',courses_t:'Specialized Accounting Courses',courses_s:'From beginner to advanced; choose your learning path.',
+f_all:'All',f_basic:'Basic',f_mid:'Intermediate',f_advanced:'Advanced',c_students:'students',c_lessons:'lessons',c_hours:'hours',c_enroll:'Enroll',c_details:'Details',toman:'Toman',free:'Free',
+videos_kicker:'Video Learning',videos_t:'Free Tutorial Videos',videos_s:'Watch free sample lessons from the academy.',videos_empty:'No videos published yet — upload from the Admin Panel!',v_free:'Free',
+inst_kicker:'Instructors',inst_t:'Learn from the best',inst_s:'A team of certified instructors with years of teaching and industry experience.',
+tst_kicker:'Testimonials',tst_t:'They made it',tst_s:'Stories of students who reached their goals with Mahak.',
+pr_kicker:'Membership',pr_t:'Choose your plan',pr_s:'Transparent and flexible access to all academy features.',pr_popular:'Most Popular',pr_choose:'Choose Plan',pr_month:'Toman / term',pr_call:'Contact us',pr_note:'* 7-day money-back guarantee, no questions asked',
+faq_kicker:'FAQ',faq_t:'Everything you need to know',faq_s:'Answers to the most common questions about our courses.',
+cta_t:'Take your first step today',cta_s:'Enroll now and join 2,500+ professionals. Your first consultation is free!',cta_btn:'Free Consultation',
+ct_kicker:'Contact',ct_t:'We are waiting for you',ct_s:'Reach out for consultation, class scheduling or collaboration.',
+f_name:'Full Name',f_name_ph:'e.g. Ali Rezaei',f_email:'Email',f_email_ph:'example@mail.com',f_msg:'Your Message',f_msg_ph:'Write your message...',f_send:'Send Message',
+i_phone:'Phone',i_email:'Email',i_addr:'Address',i_soc:'Social Media',
+f_about:'Mahak Accounting Academy — your professional path from zero to hero.',f_links:'Quick Links',f_courses:'Popular Courses',f_contact:'Contact Info',f_rights:'© 2024 Mahak Academy — All rights reserved.',f_made:'Crafted with ❤ for future accountants',
+m_enroll_t:'Enroll at Mahak Academy',m_enroll_s:'Fill the form below; our experts will call you within 24 hours.',m_name:'Full Name',m_phone:'Phone Number',m_course:'Desired Course',m_submit:'Submit',
+t_msg_sent:'Your message was sent successfully',t_enroll_ok:'You are enrolled! We will call you soon',t_required:'Please fill in all fields',
+a_login_t:'Admin Login',a_login_s:'Restricted access — academy administration only',a_user:'Username',a_pass:'Password',a_login_btn:'Login',a_hint:'username admin — password mahak2024',
+a_dash:'Dashboard',a_courses:'Courses',a_videos:'Videos',a_tst:'Testimonials',a_msgs:'Inbox',a_enrolls:'Enrollments',a_settings:'Site Settings',a_logout:'Logout',a_site:'View Site',
+a_stat_courses:'Active Courses',a_stat_videos:'Published Videos',a_stat_msgs:'Unread Messages',a_stat_enr:'Enrollments',a_recent:'Recent Activity',a_storage:'Browser Storage Usage',
+a_add_course:'+ Add Course',a_edit:'Edit',a_delete:'Delete',a_save:'Save',a_cancel:'Cancel',a_confirm:'Are you sure?',
+a_upload_t:'Upload New Video',a_drop:'Drop a video here or click to browse',a_v_title:'Video Title',a_v_desc:'Description',a_v_course:'Related Course',a_v_course_none:'— No course —',a_v_url:'Or video link (YouTube / direct MP4)',a_upload_btn:'Publish Video',a_v_none:'No videos uploaded yet',
+a_tst_add:'Add New Testimonial',a_t_name:'Name (FA)',a_t_name_en:'Name (EN)',a_t_role:'Role (FA)',a_t_role_en:'Role (EN)',a_t_text:'Testimonial text',
+a_settings_t:'General Site Settings',a_s_name_fa:'Academy Name (FA)',a_s_name_en:'Academy Name (EN)',a_s_hero_fa:'Hero Title (FA)',a_s_hero_g_fa:'Gradient Word (FA)',a_s_hero_en:'Hero Title (EN)',a_s_hero_g_en:'Gradient Word (EN)',a_s_phone:'Phone',a_s_email:'Email',a_s_addr:'Address',a_s_insta:'Instagram',a_s_tg:'Telegram',a_s_accent:'Primary Theme Color',a_save_settings:'Save Settings',
+a_data_t:'Data Backup',a_export:'Download Backup (JSON)',a_import:'Restore Backup',a_reset:'Full Reset',
+a_c_title_fa:'Title (FA)',a_c_title_en:'Title (EN)',a_c_desc_fa:'Description (FA)',a_c_desc_en:'Description (EN)',a_c_level:'Level',a_c_icon:'Icon (emoji)',a_c_price:'Price (Toman)',a_c_duration:'Duration (e.g. 24h)',a_c_lessons:'Lessons count',a_c_students:'Students count',a_c_tag:'Badge (optional)',
+a_size:'Size',a_course:'Course',a_date:'Date',a_actions:'Actions',a_enr_name:'Name',a_enr_phone:'Phone',a_enr_course:'Course',
+t_saved:'Saved successfully',t_deleted:'Deleted',t_login_ok:'Welcome, Mahak Admin 👑',t_login_err:'Wrong username or password',t_video_ok:'Video published successfully',t_settings_ok:'Settings saved',t_export_ok:'Backup downloaded',t_import_ok:'Backup restored',t_reset_ok:'Everything has been reset',t_file_only:'Please choose a video file',
+lv_basic:'Basic',lv_mid:'Intermediate',lv_advanced:'Advanced',bestseller:'Bestseller',new:'New',play:'Play',pub:'Published',draft:'Draft'}};
+const t=k=>I18N[state.lang][k]??I18N.fa[k]??k;
+
+/* ================= STATE & SEED ================= */
+let state={lang:LS.get('lang','fa'),theme:LS.get('theme','dark'),accent:LS.get('accent','gold'),filter:'all'};
+const SEED={
+settings:{nameFa:'آکادمی ماهک',nameEn:'Mahak Academy',heroFa:'آینده‌ات را با',heroGFa:'حسابداری',heroEn:'Build your future with',heroGEn:'Accounting',phone:'021 - 8877 6655',email:'info@mahak-academy.ir',addr:'تهران، خیابان ولیعصر، برج ماهک، طبقه ۱۲',insta:'mahak.academy',tg:'mahak_academy'},
+courses:[
+ {id:1,icon:'📘',level:'basic',price:1850000,duration:'24h',lessons:36,students:1480,rating:4.9,tag:'bestseller',titleFa:'اصول و مبانی حسابداری',titleEn:'Accounting Fundamentals',descFa:'از معادله حسابداری تا ثبت اسناد و تهیه صورت‌های مالی؛ نقطه شروع حرفه‌ای شما.',descEn:'From the accounting equation to journal entries and financial statements — your professional starting point.'},
+ {id:2,icon:'📈',level:'advanced',price:2900000,duration:'32h',lessons:40,students:960,rating:4.8,tag:'new',titleFa:'حسابداری مالی پیشرفته',titleEn:'Advanced Financial Accounting',descFa:'تلفیق، اقلام تعهدی، استانداردهای IFRS و تهیه گزارش‌های مالی شرکتی.',descEn:'Consolidation, accruals, IFRS standards and corporate financial reporting.'},
+ {id:3,icon:'🏭',level:'mid',price:2450000,duration:'28h',lessons:38,students:1120,rating:4.9,tag:'',titleFa:'حسابداری صنعتی و بهای تمام‌شده',titleEn:'Cost & Managerial Accounting',descFa:'محاسبه بهای تمام‌شده، بودجه‌بندی و تصمیم‌گیری مدیریتی با مثال‌های صنعتی.',descEn:'Costing, budgeting and managerial decision-making with industrial cases.'},
+ {id:4,icon:'🧾',level:'mid',price:1950000,duration:'20h',lessons:30,students:1340,rating:4.7,tag:'',titleFa:'مالیات و قوانین مالیاتی',titleEn:'Taxation & Tax Law',descFa:'مالیات بر ارزش افزوده، مالیات عملکرد و شیوه‌های صحیح ثبت و اظهارنامه.',descEn:'VAT, income tax and correct declaration practices.'},
+ {id:5,icon:'📊',level:'basic',price:1290000,duration:'16h',lessons:26,students:1730,rating:4.8,tag:'bestseller',titleFa:'اکسل و گزارشگری مالی',titleEn:'Excel & Financial Reporting',descFa:'اکسل کاربردی برای حسابداران؛ داشبوردسازی، توابع مالی و گزارش‌سازی حرفه‌ای.',descEn:'Practical Excel for accountants: dashboards, financial functions and pro reporting.'},
+ {id:6,icon:'🖥️',level:'mid',price:1690000,duration:'18h',lessons:24,students:890,rating:4.6,tag:'',titleFa:'نرم‌افزارهای حسابداری (هلو، سپیدار، پارمیس)',titleEn:'Accounting Software Mastery',descFa:'نصب، راه‌اندازی و کار حرفه‌ای با محبوب‌ترین نرم‌افزارهای حسابداری ایران.',descEn:'Setup and professional use of Iran\u2019s most popular accounting software.'}],
+instructors:[
+ {n:'ماهک رضایی',ne:'Mahak Rezaei',r:'بنیان‌گذار و مدرس ارشد',re:'Founder & Lead Instructor',d:'۱۵+ سال تجربه اجرایی و آموزشی، مشاور مالی شرکت‌های بزرگ',de:'15+ years of executive and teaching experience',ini:'م'},
+ {n:'سارا محمدی',ne:'Sara Mohammadi',r:'مدرس حسابداری صنعتی',re:'Cost Accounting Instructor',d:'کارشناس ارشد حسابداری، ۱۰ سال سابقه صنایع تولیدی',de:'MSc in Accounting, 10 years in manufacturing',ini:'س'},
+ {n:'علی کریمی',ne:'Ali Karimi',r:'کارشناس ارشد مالیات',re:'Senior Tax Expert',d:'مشاور مالیاتی و مدرس قوانین مالیاتی جدید',de:'Tax consultant and lecturer of new tax laws',ini:'ع'},
+ {n:'نیلوفر احمدی',ne:'Niloofar Ahmadi',r:'مدرس اکسل و گزارشگری',re:'Excel & Reporting Instructor',d:'متخصص BI و ساخت داشبوردهای مالی سازمانی',de:'BI specialist building corporate finance dashboards',ini:'ن'}],
+testimonials:[
+ {n:'رضا حسینی',ne:'Reza Hosseini',r:'حسابدار شرکت پتروشیمی',re:'Petrochemical Accountant',x:'بعد از دوره مالی پیشرفته ماهک، توی مصاحبه‌ها دیگه هیچ سوالی جا خالی ندادم. بهترین سرمایه‌گذاری عمرم بود.',xe:'After the advanced financial course, no interview question caught me off guard. Best investment of my life.',rt:5},
+ {n:'مریم اکبری',ne:'Maryam Akbari',r:'کارشناس مالی',re:'Finance Specialist',x:'از صفر شروع کردم و الان رسما حسابدار یک شرکت بازرگانی‌ام. پشتیبانی اساتید واقعا بی‌نظیره.',xe:'I started from zero and now I am officially an accountant at a trading company. The support is unmatched.',rt:5},
+ {n:'امیر تهرانی',ne:'Amir Tehrani',r:'مدیر مالی استارتاپ',re:'Startup Finance Manager',x:'دوره نرم‌افزارها و اکسل رو پشت‌سرهم گذروندم؛ الان کل گزارش‌های ماهانه شرکت رو من می‌سازم.',xe:'I took the software and Excel courses back to back; now I build all monthly reports for my company.',rt:5},
+ {n:'زهرا موسوی',ne:'Zahra Mousavi',r:'دانشجوی ممیز مالیاتی',re:'Tax Audit Trainee',x:'کلاس مالیات فوق‌العاده کاربردیه؛ همون سال قبول شدم و استخدام شدم.',xe:'The tax class is extremely practical; I passed the exam that same year and got hired.',rt:5},
+ {n:'حسین قاسمی',ne:'Hossein Ghasemi',r:'صاحب کسب‌وکار',re:'Business Owner',x:'برای مدیریت مالی کسب‌وکارم ثبت‌نام کردم؛ حالا خودم همه‌چیز رو کنترل می‌کنم و هزینه مشاور دادن لازم نیست.',xe:'I enrolled to manage my own business finances; now I control everything myself.',rt:5}],
+pricing:[
+ {n:'پلن رایگان',ne:'Starter',p:0,feats:[['دسترسی به ۳ دوره مقدماتی','Access to 3 basic courses',1],['گواهی حضور در دوره','Attendance certificate',1],['ویدیوهای رایگان','Free video library',1],['گواهینامه معتبر','Valid certificate',0],['پشتیبانی اختصاصی','Dedicated support',0]]},
+ {n:'حرفه‌ای',ne:'Professional',p:2900000,pop:1,feats:[['دسترسی به همه دوره‌ها','Access to all courses',1],['گواهینامه معتبر ماهک','Valid Mahak certificate',1],['پروژه‌های واقعی بازار کار','Real-world projects',1],['پشتیبانی اختصاصی ۲۴/۷','Dedicated 24/7 support',1],['آپدیت مادام‌العمر','Lifetime updates',1]]},
+ {n:'سازمانی',ne:'Enterprise',p:-1,feats:[['دوره‌های سفارشی سازمان','Custom corporate courses',1],['آموزش در محل شرکت','On-site training',1],['پنل مدیریت تیم','Team management panel',1],['فاکتور رسمی','Official invoice',1]]}],
+faqs:[
+ {q:'آیا دوره‌ها برای افراد مبتدی مناسب است؟',qe:'Are courses suitable for complete beginners?',a:'بله! دوره «اصول و مبانی حسابداری» دقیقا برای افرادی طراحی شده که هیچ پیش‌زمینه‌ای ندارند و از صفر مطلق شروع می‌کنیم.',ae:'Yes! The Fundamentals course is designed for people with no background at all — we start from absolute zero.'},
+ {q:'آیا بعد از دوره گواهینامه معتبر می‌گیرم؟',qe:'Will I receive a valid certificate?',a:'بله، پس از اتمام دوره و قبولی در آزمون پایانی، گواهینامه معتبر آکادمی ماهک با کد رهگیری صادر می‌شود.',ae:'Yes — after completing the course and passing the final exam, you receive a Mahak certificate with a tracking code.'},
+ {q:'اگر از دوره راضی نباشم چه اتفاقی می‌افتد؟',qe:'What if I am not satisfied?',a:'تا ۷ روز پس از ثبت‌نام، بدون هیچ سوالی وجه شما به‌صورت کامل عودت داده می‌شود.',ae:'Within 7 days of enrollment your payment is fully refunded, no questions asked.'},
+ {q:'کلاس‌ها به‌صورت حضوری است یا آنلاین؟',qe:'Are classes in-person or online?',a:'هر دو! کلاس‌های آنلاین به‌صورت زنده برگزار و ضبط آن‌ها به‌صورت مادام‌العمر در پنل شما قرار می‌گیرد.',ae:'Both! Live online classes are recorded and available in your panel forever.'},
+ {q:'پیش‌نیاز ورود به دوره‌ها چیست؟',qe:'What are the prerequisites?',a:'برای دوره‌های مقدماتی هیچ پیش‌نیازی لازم نیست؛ برای دوره‌های پیشرفته، آشنایی مقدماتی با حسابداری توصیه می‌شود.',ae:'No prerequisites for basic courses; basic accounting knowledge is recommended for advanced ones.'}],
+marquee:['حسابداری مالی','Financial Accounting','حسابداری صنعتی','Cost Accounting','مالیات','Taxation','اکسل پیشرفته','Advanced Excel','نرم‌افزار هلو','Halo Software','گزارشگری مالی','Financial Reporting','حقوق و دستمزد','Payroll','IFRS','بودجه‌بندی','Budgeting'],
+messages:[],enrollments:[]
+};
+function seed(){if(!LS.get('settings',null)){LS.set('settings',SEED.settings);LS.set('courses',SEED.courses);LS.set('instructors',SEED.instructors);LS.set('testimonials',SEED.testimonials);LS.set('pricing',SEED.pricing);LS.set('faqs',SEED.faqs);LS.set('marquee',SEED.marquee);LS.set('messages',[]);LS.set('enrollments',[])}}
+seed();
+const DB={get settings(){return LS.get('settings',SEED.settings)},get courses(){return LS.get('courses',SEED.courses)},set courses(v){LS.set('courses',v)},get instructors(){return LS.get('instructors',SEED.instructors)},get testimonials(){return LS.get('testimonials',SEED.testimonials)},set testimonials(v){LS.set('testimonials',v)},get pricing(){return LS.get('pricing',SEED.pricing)},get faqs(){return LS.get('faqs',SEED.faqs)},get marquee(){return LS.get('marquee',SEED.marquee)},get messages(){return LS.get('messages',[])},set messages(v){LS.set('messages',v)},get enrollments(){return LS.get('enrollments',[])},set enrollments(v){LS.set('enrollments',v)}};
+
+/* ================= INDEXEDDB (videos) ================= */
+const dbP=new Promise((res)=>{const rq=indexedDB.open('mahakDB',1);rq.onupgradeneeded=e=>e.target.result.createObjectStore('videos',{keyPath:'id'});rq.onsuccess=e=>res(e.target.result);rq.onerror=()=>res(null)});
+async function idbAll(){const db=await dbP;if(!db)return[];return new Promise(res=>{const rq=db.transaction('videos').objectStore('videos').getAll();rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>res([])})}
+async function idbPut(v){const db=await dbP;if(!db)return;return new Promise(res=>{const tx=db.transaction('videos','readwrite');tx.objectStore('videos').put(v);tx.oncomplete=res})}
+async function idbDel(id){const db=await dbP;if(!db)return;return new Promise(res=>{const tx=db.transaction('videos','readwrite');tx.objectStore('videos').delete(id);tx.oncomplete=res})}
+
+/* ================= THEME / ACCENT / LANG ================= */
+const ACCENTS={gold:{a:'#d4a24e',b:'#f2cf8d',glow:'rgba(212,162,78,.4)',soft:'rgba(212,162,78,.12)'},violet:{a:'#8b5cf6',b:'#c4b5fd',glow:'rgba(139,92,246,.4)',soft:'rgba(139,92,246,.12)'},emerald:{a:'#10b981',b:'#6ee7b7',glow:'rgba(16,185,129,.4)',soft:'rgba(16,185,129,.12)'},rose:{a:'#f43f5e',b:'#fda4af',glow:'rgba(244,63,94,.4)',soft:'rgba(244,63,94,.12)'},ocean:{a:'#3b82f6',b:'#93c5fd',glow:'rgba(59,130,246,.4)',soft:'rgba(59,130,246,.12)'},sunset:{a:'#f97316',b:'#fdba74',glow:'rgba(249,115,22,.4)',soft:'rgba(249,115,22,.12)'}};
+function applyAccent(n){state.accent=n;LS.set('accent',n);const c=ACCENTS[n]||ACCENTS.gold,r=document.documentElement.style;r.setProperty('--accent',c.a);r.setProperty('--accent2',c.b);r.setProperty('--glow',c.glow);r.setProperty('--soft',c.soft);$$('.color-dots button').forEach(b=>b.classList.toggle('on',b.dataset.c===n))}
+function applyTheme(){document.documentElement.dataset.theme=state.theme;LS.set('theme',state.theme);const ic=state.theme==='dark'?'☀️':'🌙';$('#thBtn').textContent=ic;const a2=$('#admTh');if(a2)a2.textContent=ic;initParticles()}
+function toggleTheme(){state.theme=state.theme==='dark'?'light':'dark';applyTheme()}
+function applyLang(){const l=state.lang;LS.set('lang',l);const h=document.documentElement;h.lang=l;h.dir=l==='fa'?'rtl':'ltr';h.className=l;$('#langLbl').textContent=l==='fa'?'EN':'فا';const l2=$('#langLbl2');if(l2)l2.textContent=l==='fa'?'EN':'فا';$$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$$('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.dataset.i18nPh));renderAll()}
+function toggleLang(){state.lang=state.lang==='fa'?'en':'fa';applyLang();typeToken++}
+ $('#langBtn').onclick=toggleLang;$('#thBtn').onclick=toggleTheme;
+(function(){const pop=$('#palPop');pop.innerHTML=Object.entries(ACCENTS).map(([k,v])=>`<button data-c="${k}" style="background:linear-gradient(135deg,${v.a},${v.b})" title="${k}"></button>`).join('');pop.onclick=e=>{const b=e.target.closest('button');if(b){applyAccent(b.dataset.c);pop.classList.remove('open')}};$('#palBtn').onclick=e=>{e.stopPropagation();pop.classList.toggle('open')};document.addEventListener('click',e=>{if(!pop.contains(e.target))pop.classList.remove('open')})})();
+
+/* ================= ROUTER (admin is URL-only) ================= */
+function route(){const adm=location.hash.startsWith('#/admin');$('#site').style.display=adm?'none':'';$('#admin').classList.toggle('on',adm);window.scrollTo(0,0);if(adm){const ok=sessionStorage.getItem('mahakAdmin')==='1';$('#aLogin').style.display=ok?'none':'grid';$('#aShell').style.display=ok?'':'none';if(ok)renderAdmin()}}
+window.addEventListener('hashchange',route);
+
+/* ================= RENDER: SITE ================= */
+let stars=n=>'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n));
+function renderAll(){renderBrand();renderHero();renderMarquee();renderFilters();renderCourses();renderVideos();renderInstructors();renderTestimonials();renderPricing();renderFaq();renderContact();renderFooter();bindReveals();bindTilt()}
+function renderBrand(){const s=DB.settings,n=state.lang==='fa'?s.nameFa:s.nameEn;$('#brandName').textContent=n;$('#footName').textContent=n;$('#admBrand').textContent=n;
+ $('#heroT').textContent=state.lang==='fa'?s.heroFa:s.heroEn;$('#heroG').textContent=state.lang==='fa'?s.heroGFa:s.heroGEn}
+function renderHero(){$('#bars').innerHTML=[42,68,55,86,62,78,95].map((h,i)=>`<div class="bar" style="height:${h}%;animation-delay:${.15*i}s"></div>`).join('');
+ $('#lsns').innerHTML=['lsn1','lsn2','lsn3'].map((k,i)=>`<div class="lsn" style="animation-delay:${.3+i*.15}s"><span class="ok">✓</span><span>${t(k)}</span></div>`).join('')}
+function renderMarquee(){const one=DB.marquee.map(x=>`<span>${esc(x)} <i>✦</i></span>`).join('');$('#mqT').innerHTML=`<span style="display:contents">${one}</span><span style="display:contents">${one}</span>`}
+function renderFilters(){['all','basic','mid','advanced'].forEach((l,i)=>{const b=document.createElement('button');b.className='chip'+(state.filter===l?' on':'');b.textContent=t(l==='all'?'f_all':'f_'+l);b.onclick=()=>{state.filter=l;renderFilters();renderCourses()};const box=$('#filters');if(i===0)box.innerHTML='';box.appendChild(b)})}
+function renderCourses(){const list=DB.courses.filter(c=>state.filter==='all'||c.level===state.filter);
+ $('#cGrid').innerHTML=list.map((c,i)=>`<div class="c-card rv" style="transition-delay:${Math.min(i*.05,.3)}s">
+  ${c.tag?`<span class="c-tag">${t(c.tag)}</span>`:''}
+  <div class="c-top"><div class="c-ic">${c.icon||'📘'}</div><div><h3>${esc(state.lang==='fa'?c.titleFa:c.titleEn)}</h3><div class="stars">${stars(c.rating||4.8)} <small style="color:var(--muted)">${c.rating||4.8}</small></div></div></div>
+  <p>${esc(state.lang==='fa'?c.descFa:c.descEn)}</p>
+  <div class="c-meta"><span><i>⏱</i>${esc(c.duration)} ${t('c_hours')}</span><span><i>📚</i>${c.lessons} ${t('c_lessons')}</span><span><i>👥</i>${fmt(c.students)} ${t('c_students')}</span></div>
+  <div class="c-foot"><div class="c-price">${c.price>0?fmt(c.price)+' <small>'+t('toman')+'</small>':t('free')}</div>
+  <div class="c-act"><button class="btn btn-g" onclick="courseDetails(${c.id})">${t('c_details')}</button><button class="btn btn-p" onclick="openEnroll(${c.id})">${t('c_enroll')}</button></div></div></div>`).join('');
+ bindReveals();bindTilt()}
+function renderVideos(){idbAll().then(vs=>{const pub=vs.filter(v=>v.published).sort((a,b)=>b.date-a.date);
+ $('#vGrid').innerHTML=pub.length?pub.map((v,i)=>`<div class="v-card" onclick="playVideo('${v.id}')" style="animation-delay:${Math.min(i*.06,.4)}s">
+  <div class="v-thumb">${v.thumb?`<img src="${v.thumb}" alt="">`:''}<span class="play">▶</span></div>
+  <div class="v-body"><h4>${esc(v.title)}</h4><p>${esc(v.desc||'')}</p><div class="v-meta"><span>${t('v_free')}</span><span>${dstr(v.date)}</span></div></div></div>`).join('')
+ :`<div class="empty" style="grid-column:1/-1"><i>🎬</i>${t('videos_empty')}</div>`})}
+function renderInstructors(){$('#iGrid').innerHTML=DB.instructors.map((p,i)=>`<div class="i-card rv" style="transition-delay:${Math.min(i*.07,.3)}s">
+ <div class="i-av">${p.ini||esc((state.lang==='fa'?p.n:p.ne)[0])}</div><h4>${esc(state.lang==='fa'?p.n:p.ne)}</h4><div class="role">${esc(state.lang==='fa'?p.r:p.re)}</div><p>${esc(state.lang==='fa'?p.d:p.de)}</p>
+ <div class="i-soc"><a href="#">in</a><a href="#">tg</a><a href="#">wa</a></div></div>`).join('');bindReveals()}
+let tstIdx=0,tstTimer;
+function renderTestimonials(){$('#tstTrack').innerHTML=DB.testimonials.map(x=>`<div class="tst"><p>${esc(state.lang==='fa'?x.x:x.xe)}</p>
+ <div class="stars" style="justify-content:center;display:flex;margin-bottom:16px">${stars(x.rt||5)}</div>
+ <div class="who"><span class="av">${esc((state.lang==='fa'?x.n:x.ne)[0])}</span><span style="text-align:start"><b>${esc(state.lang==='fa'?x.n:x.ne)}</b><span>${esc(state.lang==='fa'?x.r:x.re)}</span></span></div></div>`).join('');
+ tstIdx=Math.min(tstIdx,Math.max(0,DB.testimonials.length-1));$('#tstDots').innerHTML=DB.testimonials.map((_,i)=>`<button class="tst-dot ${i===tstIdx?'on':''}" onclick="goTst(${i})"></button>`).join('');goTst(tstIdx,true)}
+function goTst(i,stop){tstIdx=(i+DB.testimonials.length)%Math.max(1,DB.testimonials.length);document.querySelector('.tst-track').style.setProperty('--tdir',document.documentElement.dir==='rtl'?-1:1);$('#tstTrack').style.transform=`translateX(calc(-${tstIdx*100}% * var(--tdir,1)))`;$$('.tst-dot').forEach((d,j)=>d.classList.toggle('on',j===tstIdx));clearInterval(tstTimer);tstTimer=setInterval(()=>goTst(tstIdx+1),5200)}
+ $('#tstNext').onclick=()=>goTst(tstIdx+1);$('#tstPrev').onclick=()=>goTst(tstIdx-1);
+function renderPricing(){$('#pGrid').innerHTML=DB.pricing.map((p,i)=>`<div class="p-card rv ${p.pop?'pop':''}" style="transition-delay:${Math.min(i*.08,.25)}s">
+ ${p.pop?`<span class="p-pop">🔥 ${t('pr_popular')}</span>`:''}<h3>${esc(state.lang==='fa'?p.n:p.ne)}</h3>
+ <div class="price">${p.p===0?t('free'):p.p<0?t('pr_call'):fmt(p.p)+' <small>'+t('pr_month')+'</small>'}</div>
+ <ul class="p-feats">${p.feats.map(f=>`<li class="${f[2]?'':'off'}"><i>${f[2]?'✓':'✕'}</i>${esc(state.lang==='fa'?f[0]:f[1])}</li>`).join('')}</ul>
+ <button class="btn ${p.pop?'btn-p':'btn-g'}" onclick="openEnroll()">${t('pr_choose')}</button></div>`).join('');bindReveals()}
+function renderFaq(){$('#faqList').innerHTML=DB.faqs.map((f,i)=>`<div class="faq rv" style="transition-delay:${Math.min(i*.05,.25)}s">
+ <button class="faq-q" onclick="togFaq(this)"><span>${esc(state.lang==='fa'?f.q:f.qe)}</span><span class="pm">+</span></button>
+ <div class="faq-a"><p>${esc(state.lang==='fa'?f.a:f.ae)}</p></div></div>`).join('');bindReveals()}
+function togFaq(btn){const item=btn.parentElement,a=item.querySelector('.faq-a'),open=item.classList.contains('open');
+ $$('.faq.open').forEach(f=>{f.classList.remove('open');f.querySelector('.faq-a').style.maxHeight=0});
+ if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}}
+function renderContact(){const s=DB.settings,ic=[['📞','i_phone',`<span>${s.phone}</span>`],['✉️','i_email',`<span>${s.email}</span>`],['📍','i_addr',`<span>${s.addr}</span>`],['🌐','i_soc',`<span>@${s.insta} · @${s.tg}</span>`]];
+ $('#ctInfo').innerHTML=ic.map(([e,k,val])=>`<div class="ct-item"><span class="ic">${e}</span><div><b>${t(k)}</b>${val}</div></div>`).join('')}
+function renderFooter(){const s=DB.settings;$('#footAddr').textContent='📍 '+s.addr;$('#footPhone').textContent='📞 '+s.phone;$('#footEmail').textContent='✉️ '+s.email;
+ $('#fSoc').innerHTML=`<a href="https://instagram.com/${s.insta}" target="_blank" rel="noopener">in</a><a href="https://t.me/${s.tg}" target="_blank" rel="noopener">tg</a><a href="#">wa</a>`;
+ $('#footCourses').innerHTML=DB.courses.slice(0,5).map(c=>`<a href="#courses">${esc(state.lang==='fa'?c.titleFa:c.titleEn)}</a>`).join('')}
+
+/* ================= MODALS ================= */
+function closeModal(id){$('#'+id).classList.remove('open')}
+$$('.modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open')}));
+function courseDetails(id){const c=DB.courses.find(x=>x.id===id);if(!c)return;const recs=DB.enrollments.filter(e=>e.courseId===id).length;
+ $('#mCourseBody').innerHTML=`<div style="font-size:2.6rem">${c.icon||'📘'}</div><h3 style="margin-top:8px">${esc(state.lang==='fa'?c.titleFa:c.titleEn)}</h3>
+ <div class="stars" style="margin:8px 0">${stars(c.rating)} <small style="color:var(--muted)">${c.rating} / 5</small></div>
+ <p class="m-sub">${esc(state.lang==='fa'?c.descFa:c.descEn)}</p>
+ <div class="c-meta" style="border:1px dashed var(--border);border-radius:12px;padding:14px"><span><i>⏱</i>${esc(c.duration)} ${t('c_hours')}</span><span><i>📚</i>${c.lessons} ${t('c_lessons')}</span><span><i>👥</i>${fmt(c.students)} ${t('c_students')}</span><span><i>📝</i>${recs} ${t('a_enrolls')}</span></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;flex-wrap:wrap">
+ <div class="c-price" style="font-size:1.4rem">${c.price>0?fmt(c.price)+' <small>'+t('toman')+'</small>':t('free')}</div>
+ <button class="btn btn-p" onclick="closeModal('mCourse');openEnroll(${c.id})">${t('c_enroll')}</button></div>`;
+ $('#mCourse').classList.add('open')}
+function fillCourseSelect(sel,incNone){sel.innerHTML=(incNone?`<option value="">${t('a_v_course_none')}</option>`:'')+DB.courses.map(c=>`<option value="${c.id}">${esc(state.lang==='fa'?c.titleFa:c.titleEn)}</option>`).join('')}
+function openEnroll(id){fillCourseSelect($('#eCourse'));if(id)$('#eCourse').value=id;$('#mEnroll').classList.add('open')}
+ $('#enrollForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#eName').value.trim(),phone=$('#ePhone').value.trim();if(!name||!phone)return toast(t('t_required'),1);
+ const list=DB.enrollments;list.unshift({id:'e'+Date.now(),name,phone,courseId:+$('#eCourse').value||null,course:$('#eCourse').selectedOptions[0]?.textContent||'',date:Date.now()});DB.enrollments=list;
+ e.target.reset();closeModal('mEnroll');toast(t('t_enroll_ok'))});
+ $('#ctForm').addEventListener('submit',e=>{e.preventDefault();const n=$('#ctName').value.trim(),m=$('#ctMsg').value.trim();if(!n||!m)return toast(t('t_required'),1);
+ const list=DB.messages;list.unshift({id:'m'+Date.now(),name:n,email:$('#ctEmail').value.trim(),text:m,date:Date.now(),read:false});DB.messages=list;e.target.reset();toast(t('t_msg_sent'))});
+
+let curURL=null;
+async function playVideo(id){const vs=await idbAll();const v=vs.find(x=>x.id===id);if(!v)return;closeVideo();
+ $('#mVTitle').textContent=v.title;$('#mVDesc').textContent=v.desc||'';const box=$('#mVPlayer');
+ const yt=(v.url||'').match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{11})/);
+ if(v.blob){curURL=URL.createObjectURL(v.blob);box.innerHTML=`<video class="vplayer" controls autoplay src="${curURL}"></video>`}
+ else if(yt){box.innerHTML=`<iframe src="https://www.youtube.com/embed/${yt[1]}" allow="autoplay; encrypted-media" allowfullscreen></iframe>`}
+ else if(v.url){box.innerHTML=`<video class="vplayer" controls autoplay src="${v.url}"></video>`}
+ else box.innerHTML=`<div class="empty">${t('videos_empty')}</div>`;
+ $('#mVideo').classList.add('open')}
+function closeVideo(){$('#mVideo').classList.remove('open');if(curURL){URL.revokeObjectURL(curURL);curURL=null}$('#mVPlayer').innerHTML=''}
+
+/* ================= ANIMATIONS ================= */
+let revObs;function bindReveals(){revObs&&revObs.disconnect();revObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');revObs.unobserve(e.target)}}),{threshold:.12});$$('.rv:not(.in)').forEach(el=>revObs.observe(el))}
+function bindTilt(){if(!matchMedia('(hover:hover)').matches)return;$$('.c-card,.i-card,.p-card').forEach(c=>{if(c._tl)return;c._tl=1;c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*4}deg) rotateX(${-y*4}deg) translateY(-6px)`});c.addEventListener('mouseleave',()=>c.style.transform='')})}
+const cObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){$$('[data-count]',e.target).forEach(el=>{if(el._c)return;el._c=1;const tgt=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now();
+ (function step(tm){const p=Math.min(1,(tm-t0)/1600);el.textContent=fmt(Math.floor(tgt*(1-Math.pow(1-p,3))))+suf;if(p<1)requestAnimationFrame(step)})(t0)});cObs.unobserve(e.target)}}),{threshold:.4});
+cObs.observe($('#hStats'));
+let typeToken=0;
+function startType(){const my=++typeToken,words=state.lang==='fa'?['حرفه‌ای شدن','تسلط بر نرم‌افزارها','گزارشگری بی‌نقص','تحلیل‌گری مالی']:['a Pro Accountant','Software Mastery','Perfect Reporting','Financial Analysis'];let wi=0,ci=0,del=false;const el=$('#typed');
+ (function tick(){if(my!==typeToken)return;const w=words[wi];if(!del){ci++;if(ci>=w.length){del=true;el.textContent=w;setTimeout(tick,1600);return}}else{ci--;if(ci<=0){del=false;wi=(wi+1)%words.length}}el.textContent=w.slice(0,ci);setTimeout(tick,del?38:95)})()}
+let PN=[];const fx=$('#fx'),fxc=fx.getContext('2d');
+function initParticles(){fx.width=innerWidth;fx.height=innerHeight;PN=Array.from({length:innerWidth<700?32:75},()=>({x:Math.random()*fx.width,y:Math.random()*fx.height,vx:(Math.random()-.5)*.45,vy:(Math.random()-.5)*.45,r:Math.random()*1.7+.6}))}
+addEventListener('resize',initParticles);initParticles();
+(function loop(){requestAnimationFrame(loop);if(location.hash.startsWith('#/admin'))return;fxc.clearRect(0,0,fx.width,fx.height);const col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#d4a24e';
+ for(const p of PN){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>fx.width)p.vx*=-1;if(p.y<0||p.y>fx.height)p.vy*=-1;fxc.globalAlpha=.5;fxc.fillStyle=col;fxc.beginPath();fxc.arc(p.x,p.y,p.r,0,7);fxc.fill()}
+ fxc.globalAlpha=1;for(let i=0;i<PN.length;i++)for(let j=i+1;j<PN.length;j++){const a=PN[i],b=PN[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){fxc.globalAlpha=(1-d/120)*.14;fxc.strokeStyle=col;fxc.beginPath();fxc.moveTo(a.x,a.y);fxc.lineTo(b.x,b.y);fxc.stroke()}}})();
+if(matchMedia('(hover:hover)').matches){const cu=$('#cursor');let mx=0,my=0,cx2=0,cy2=0;addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});(function cl(){cx2+=(mx-cx2)*.2;cy2+=(my-cy2)*.2;cu.style.transform=`translate(${cx2-17}px,${cy2-17}px)`;requestAnimationFrame(cl)})();document.addEventListener('mouseover',e=>{cu.classList.toggle('mini',!!e.target.closest('a,button,.chip,.faq-q'))})}
+addEventListener('scroll',()=>{const y=scrollY;$('#nav').classList.toggle('scrolled',y>30);const h=document.documentElement.scrollHeight-innerHeight;$('#sprog').style.width=(y/h*100)+'%';$('#btop').classList.toggle('show',y>600)});
+ $('#btop').onclick=()=>scrollTo({top:0,behavior:'smooth'});
+ $('#burger').onclick=()=>$('#navLs').classList.toggle('open');
+$$('#navLs a').forEach(a=>a.addEventListener('click',()=>$('#navLs').classList.remove('open')));
+['home','about','courses','videos','instructors','testimonials','pricing','faq','contact'].forEach(id=>{const el=document.getElementById(id);el&&new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('#navLs a').forEach(a=>a.classList.toggle('active',a.dataset.spy===id))}),{rootMargin:'-42% 0px -53% 0px'}).observe(el)});
+(function(){let p=0;const iv=setInterval(()=>{p=Math.min(100,p+Math.random()*15);$('#preBar').style.width=p+'%';$('#prePct').textContent=Math.floor(p)+'%';if(p>=100){clearInterval(iv);setTimeout(()=>{$('#pre').classList.add('done');startType();bindReveals()},350)}},130)})();
+
+/* ================= ADMIN ================= */
+ $('#loginForm').addEventListener('submit',e=>{e.preventDefault();if($('#aUser').value.trim()==='admin'&&$('#aPass').value==='mahak2024'){sessionStorage.setItem('mahakAdmin','1');$('#aLogin').style.display='none';$('#aShell').style.display='';renderAdmin();toast(t('t_login_ok'))}else{const b=$('#loginBox');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');toast(t('t_login_err'),1)}});
+ $('#aLogout').onclick=()=>{sessionStorage.removeItem('mahakAdmin');location.hash='#/'};
+$$('.a-nav[data-tab]').forEach(b=>b.onclick=()=>{$$('.a-nav').forEach(x=>x.classList.remove('on'));b.classList.add('on');$$('.a-view').forEach(v=>v.classList.remove('on'));$('#v-'+b.dataset.tab).classList.add('on');$('#aTitle').textContent=b.querySelector('span').textContent;renderAdmin()});
+const TITLES={dash:'a_dash',courses:'a_courses',videos:'a_videos',tst:'a_tst',msgs:'a_msgs',enr:'a_enrolls',set:'a_settings'};
+function renderAdmin(){$$('.a-nav.on').forEach(b=>{const tab=b.dataset.tab;$('#aTitle').textContent=t(TITLES[tab]);
+ if(tab==='dash')renderDash();if(tab==='courses')renderCTbl();if(tab==='videos')renderVTbl();if(tab==='tst')renderTTbl();if(tab==='msgs')renderMsgs();if(tab==='enr')renderEnr();if(tab==='set')fillSettings()});
+ const un=DB.messages.filter(m=>!m.read).length;const bd=$('#msgBadge');bd.style.display=un?'':'none';bd.textContent=un;
+ const lv=$('#cfLevel');if(lv){lv.options[0].textContent=t('lv_basic');lv.options[1].textContent=t('lv_mid');lv.options[2].textContent=t('lv_advanced')}}
+function renderDash(){$('#dashStats').innerHTML=`
+ <div class="stat"><span class="ic">📚</span><div><b>${DB.courses.length}</b><span>${t('a_stat_courses')}</span></div></div>
+ <div class="stat"><span class="ic">🎬</span><div><b id="stVideos">…</b><span>${t('a_stat_videos')}</span></div></div>
+ <div class="stat"><span class="ic">📩</span><div><b>${DB.messages.filter(m=>!m.read).length}</b><span>${t('a_stat_msgs')}</span></div></div>
+ <div class="stat"><span class="ic">📝</span><div><b>${DB.enrollments.length}</b><span>${t('a_stat_enr')}</span></div></div>`;
+ idbAll().then(vs=>{const el=$('#stVideos');if(el)el.textContent=vs.length;
+ const mb=(vs.reduce((s,v)=>s+(v.size||0),0)/1048576).toFixed(1);let ls=0;Object.keys(localStorage).filter(k=>k.startsWith('mahak_')).forEach(k=>ls+=(localStorage.getItem(k)||'').length);
+ const si=$('#storageInfo');if(si)si.innerHTML=`🎬 ${t('a_videos')}: <b style="color:var(--accent)">${mb} MB</b> (IndexedDB) &nbsp;|&nbsp; ⚙️ ${t('a_settings')}: <b style="color:var(--accent)">${(ls/1024).toFixed(1)} KB</b> (localStorage)`});
+ const items=[...DB.enrollments.map(e=>({d:e.date,x:`📝 <b>${esc(e.name)}</b> → ${esc(e.course||'')}`})),...DB.messages.map(m=>({d:m.date,x:`📩 <b>${esc(m.name)}</b>: ${esc((m.text||'').slice(0,60))}`}))].sort((a,b)=>b.d-a.d).slice(0,6);
+ $('#recentList').innerHTML=items.length?items.map(i=>`<div style="padding:11px 0;border-bottom:1px solid var(--border);font-size:.86rem;color:var(--muted);display:flex;justify-content:space-between;gap:10px"><span>${i.x}</span><small style="white-space:nowrap">${dstr(i.d)}</small></div>`).join(''):`<div class="empty">${t('a_recent')}</div>`}
+let editId=null;
+function renderCTbl(){$('#cTbl').innerHTML=`<tr><th>#</th><th>${t('a_c_title_fa')}</th><th>${t('a_c_level')}</th><th>${t('a_c_price')}</th><th>👥</th><th>${t('a_actions')}</th></tr>`+
+ DB.courses.map(c=>`<tr><td>${c.icon||''}</td><td><b>${esc(state.lang==='fa'?c.titleFa:c.titleEn)}</b></td><td><span class="tag">${t('lv_'+c.level)}</span></td><td>${c.price>0?fmt(c.price):t('free')}</td><td>${fmt(c.students)}</td>
+ <td><div class="tbl-actions"><button class="mini-btn" onclick="openCourseForm(${c.id})">✏️ ${t('a_edit')}</button><button class="mini-btn dng" onclick="delCourse(${c.id})">🗑 ${t('a_delete')}</button></div></td></tr>`).join('')}
+function openCourseForm(id){editId=id||null;const c=id?DB.courses.find(x=>x.id===id):null;$('#cfTitle').textContent=c?'✏️ '+t('a_edit'):'📚 '+t('a_add_course');
+ $('#cfTFa').value=c?c.titleFa:'';$('#cfTEn').value=c?c.titleEn:'';$('#cfDFa').value=c?c.descFa:'';$('#cfDEn').value=c?c.descEn:'';$('#cfLevel').value=c?c.level:'basic';$('#cfIcon').value=c?c.icon:'📘';$('#cfPrice').value=c?c.price:'';$('#cfDur').value=c?c.duration:'';$('#cfLessons').value=c?c.lessons:'';$('#cfStudents').value=c?c.students:'';$('#cfTag').value=c?c.tag:'';
+ renderAdmin();$('#mCForm').classList.add('open')}
+function saveCourse(){const tF=$('#cfTFa').value.trim();if(!tF)return toast(t('t_required'),1);
+ const data={titleFa:tF,titleEn:$('#cfTEn').value.trim()||tF,descFa:$('#cfDFa').value.trim(),descEn:$('#cfDEn').value.trim(),level:$('#cfLevel').value,icon:$('#cfIcon').value.trim()||'📘',price:+$('#cfPrice').value||0,duration:$('#cfDur').value.trim()||'24h',lessons:+$('#cfLessons').value||20,students:+$('#cfStudents').value||0,tag:$('#cfTag').value.trim()};
+ const list=DB.courses;if(editId){const i=list.findIndex(x=>x.id===editId);list[i]={...list[i],...data}}else{const nid=Math.max(0,...list.map(x=>x.id))+1;list.push({id:nid,rating:4.8,...data})}
+ DB.courses=list;closeModal('mCForm');renderCTbl();renderCourses();renderFooter();toast(t('t_saved'))}
+function delCourse(id){if(!confirm(t('a_confirm')))return;DB.courses=DB.courses.filter(c=>c.id!==id);renderCTbl();renderCourses();renderFooter();toast(t('t_deleted'))}
+let pendingFile=null;
+ $('#drop').onclick=()=>$('#vFile').click();
+ $('#vFile').onchange=e=>takeFile(e.target.files[0]);
+['dragover','dragenter'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>$('#drop').addEventListener(ev,e=>{e.preventDefault();$('#drop').classList.remove('drag')}));
+ $('#drop').addEventListener('drop',e=>takeFile(e.dataTransfer.files[0]));
+function takeFile(f){if(!f)return;if(!f.type.startsWith('video/'))return toast(t('t_file_only'),1);pendingFile=f;$('#vTitle').value=f.name.replace(/\.[^.]+$/,'');$('#drop').innerHTML=`<i>✅</i>${esc(f.name)} — ${(f.size/1048576).toFixed(1)} MB`}
+function setProg(p){$('#upBar').classList.add('show');$('#upFill').style.width=Math.round(p*100)+'%'}
+function readProg(file){return new Promise((res,rej)=>{const r=new FileReader();r.onprogress=e=>e.lengthComputable&&setProg(e.loaded/e.total);r.onload=()=>{setProg(1);res(new Blob([r.result],{type:file.type}))};r.onerror=rej;r.readAsArrayBuffer(file)})}
+function makeThumb(file){return new Promise(res=>{const v=document.createElement('video');v.muted=true;v.preload='metadata';const u=URL.createObjectURL(file);v.src=u;
+ v.onloadeddata=()=>{try{v.currentTime=Math.min(1.2,(v.duration||2)/3)}catch(e){res(null)}};
+ v.onseeked=()=>{try{const c=document.createElement('canvas');c.width=320;c.height=180;const sc=Math.max(320/v.videoWidth,180/v.videoHeight),w=v.videoWidth*sc,h=v.videoHeight*sc;c.getContext('2d').drawImage(v,(320-w)/2,(180-h)/2,w,h);res(c.toDataURL('image/jpeg',.72))}catch(e){res(null)}URL.revokeObjectURL(u)};
+ v.onerror=()=>{res(null);URL.revokeObjectURL(u)}})}
+async function saveVideo(){const url=$('#vUrl').value.trim();
+ if(!pendingFile&&!url)return toast(t('t_required'),1);
+ const rec={id:'v'+Date.now(),title:$('#vTitle').value.trim()||(pendingFile?pendingFile.name:'Video'),desc:$('#vDesc').value.trim(),courseId:+$('#vCourse').value||null,published:true,date:Date.now(),size:pendingFile?pendingFile.size:0,url:url||''};
+ if(pendingFile){const blob=await readProg(pendingFile);rec.blob=blob;rec.type=pendingFile.type;const th=await makeThumb(blob);if(th)rec.thumb=th}
+ await idbPut(rec);pendingFile=null;$('#upBar').classList.remove('show');$('#upFill').style.width=0;
+ $('#drop').innerHTML=`<i>☁️</i>${t('a_drop')}`;['#vTitle','#vDesc','#vUrl'].forEach(s=>$(s).value='');
+ renderVideos();renderVTbl();renderDash();toast(t('t_video_ok'))}
+async function renderVTbl(){fillCourseSelect($('#vCourse'),true);const vs=(await idbAll()).sort((a,b)=>b.date-a.date);
+ $('#vTbl').innerHTML=vs.length?`<tr><th></th><th>${t('a_v_title')}</th><th>${t('a_course')}</th><th>${t('a_size')}</th><th>${t('a_date')}</th><th>${t('a_actions')}</th></tr>`+
+ vs.map(v=>`<tr><td>${v.thumb?`<img class="thumb" src="${v.thumb}">`:'<div class="thumb" style="display:grid;place-items:center">🎬</div>'}</td>
+ <td><b>${esc(v.title)}</b><br><small style="color:var(--muted)">${esc((v.desc||'').slice(0,50))}</small></td>
+ <td>${v.courseId?esc((DB.courses.find(c=>c.id===v.courseId)||{}).titleFa||''):t('a_v_course_none')}</td>
+ <td>${v.size?(v.size/1048576).toFixed(1)+' MB':'URL'}</td><td>${dstr(v.date)}</td>
+ <td><div class="tbl-actions"><button class="mini-btn" onclick="playVideo('${v.id}')">▶ ${t('play')}</button><button class="mini-btn" onclick="togPub('${v.id}')">${v.published?t('pub'):t('draft')}</button><button class="mini-btn dng" onclick="delVideo('${v.id}')">🗑</button></div></td></tr>`).join('')
+ :`<tr><td colspan="6"><div class="empty"><i>🎬</i>${t('a_v_none')}</div></td></tr>`}
+async function togPub(id){const vs=await idbAll();const v=vs.find(x=>x.id===id);if(!v)return;v.published=!v.published;await idbPut(v);renderVTbl();renderVideos()}
+async function delVideo(id){if(!confirm(t('a_confirm')))return;await idbDel(id);renderVTbl();renderVideos();renderDash();toast(t('t_deleted'))}
+function renderTTbl(){$('#tTbl').innerHTML=`<tr><th>${t('a_t_name')}</th><th>${t('a_t_role')}</th><th>${t('a_t_text')}</th><th>${t('a_actions')}</th></tr>`+
+ DB.testimonials.map((x,i)=>`<tr><td><b>${esc(x.n)}</b> / <small>${esc(x.ne)}</small></td><td>${esc(x.r)}</td><td style="max-width:320px">${esc(x.x.slice(0,70))}…</td>
+ <td><button class="mini-btn dng" onclick="delTst(${i})">🗑 ${t('a_delete')}</button></td></tr>`).join('')}
+function addTst(){const n=$('#tName').value.trim();if(!n)return toast(t('t_required'),1);
+ const list=DB.testimonials;list.unshift({n,ne:$('#tNameEn').value.trim()||n,r:$('#tRole').value.trim(),re:$('#tRoleEn').value.trim()||'',x:$('#tText').value.trim(),xe:$('#tText').value.trim(),rt:5});
+ DB.testimonials=list;['#tName','#tNameEn','#tRole','#tRoleEn','#tText'].forEach(s=>$(s).value='');renderTTbl();renderTestimonials();toast(t('t_saved'))}
+function delTst(i){if(!confirm(t('a_confirm')))return;const l=DB.testimonials;l.splice(i,1);DB.testimonials=l;renderTTbl();renderTestimonials();toast(t('t_deleted'))}
+function renderMsgs(){const ms=DB.messages;$('#msgList').innerHTML=ms.length?ms.map(m=>`<div class="msg-item ${m.read?'':'unread'}" onclick="togRead('${m.id}')">
+ <div class="mh"><b>${m.read?'':'🆕 '}${esc(m.name)} <small style="color:var(--muted);font-weight:500;direction:ltr">${esc(m.email||'')}</small></b><span><small style="color:var(--muted)">${dstr(m.date)}</small> <button class="mini-btn dng" onclick="event.stopPropagation();delMsg('${m.id}')">🗑</button></span></div>
+ <p>${esc(m.text)}</p></div>`).join(''):`<div class="empty"><i>📭</i>${t('a_msgs')}</div>`}
+function togRead(id){const l=DB.messages;const m=l.find(x=>x.id===id);if(!m)return;m.read=!m.read;DB.messages=l;renderMsgs();renderAdmin()}
+function delMsg(id){if(!confirm(t('a_confirm')))return;DB.messages=DB.messages.filter(x=>x.id!==id);renderMsgs();renderAdmin();toast(t('t_deleted'))}
+function renderEnr(){const es=DB.enrollments;$('#eTbl').innerHTML=es.length?`<tr><th>${t('a_enr_name')}</th><th>${t('a_enr_phone')}</th><th>${t('a_enr_course')}</th><th>${t('a_date')}</th><th>${t('a_actions')}</th></tr>`+
+ es.map(e=>`<tr><td><b>${esc(e.name)}</b></td><td dir="ltr">${esc(e.phone)}</td><td>${esc(e.course||'')}</td><td>${dstr(e.date)}</td><td><button class="mini-btn dng" onclick="delEnr('${e.id}')">🗑</button></td></tr>`).join('')
+ :`<tr><td colspan="5"><div class="empty"><i>📝</i>${t('a_enrolls')}</div></td></tr>`}
+function delEnr(id){if(!confirm(t('a_confirm')))return;DB.enrollments=DB.enrollments.filter(x=>x.id!==id);renderEnr();renderAdmin();toast(t('t_deleted'))}
+function fillSettings(){const s=DB.settings;const map={sNameFa:'nameFa',sNameEn:'nameEn',sHeroFa:'heroFa',sHeroGFa:'heroGFa',sHeroEn:'heroEn',sHeroGEn:'heroGEn',sPhone:'phone',sEmail:'email',sAddr:'addr',sInsta:'insta',sTg:'tg'};Object.entries(map).forEach(([id,k])=>$('#'+id).value=s[k]||'');
+ $('#admDots').innerHTML=Object.entries(ACCENTS).map(([k,v])=>`<button data-c="${k}" class="${state.accent===k?'on':''}" style="background:linear-gradient(135deg,${v.a},${v.b})"></button>`).join('');
+ $('#admDots').onclick=e=>{const b=e.target.closest('button');if(b)applyAccent(b.dataset.c)}}
+function saveSettings(){const s={...DB.settings};['sNameFa:nameFa','sNameEn:nameEn','sHeroFa:heroFa','sHeroGFa:heroGFa','sHeroEn:heroEn','sHeroGEn:heroGEn','sPhone:phone','sEmail:email','sAddr:addr','sInsta:insta','sTg:tg'].forEach(p=>{const[id,k]=p.split(':');s[k]=$('#'+id).value.trim()});LS.set('settings',s);renderBrand();renderContact();renderFooter();toast(t('t_settings_ok'))}
+function exportData(){const data={};['settings','courses','instructors','testimonials','pricing','faqs','marquee','messages','enrollments'].forEach(k=>data[k]=LS.get(k,SEED[k]||[]));data.__videos_note='Videos live in IndexedDB and are not included in JSON backup.';
+ const b=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mahak-backup.json';a.click();toast(t('t_export_ok'))}
+ $('#impFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);['settings','courses','instructors','testimonials','pricing','faqs','marquee','messages','enrollments'].forEach(k=>{if(d[k])LS.set(k,d[k])});toast(t('t_import_ok'));setTimeout(()=>location.reload(),700)}catch(err){toast('Invalid file',1)}};r.readAsText(f)};
+function resetAll(){if(!confirm(t('a_confirm')))return;['settings','courses','instructors','testimonials','pricing','faqs','marquee','messages','enrollments'].forEach(k=>LS.del(k));sessionStorage.clear();toast(t('t_reset_ok'));setTimeout(()=>location.reload(),600)}
+
+/* ================= INIT ================= */
+applyAccent(state.accent);applyTheme();applyLang();route();
+</script>
+</body>
+</html>
